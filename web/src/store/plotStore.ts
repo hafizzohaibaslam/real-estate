@@ -40,8 +40,8 @@ export interface Road {
   id: string;
   name: string;
   width: number;
-  segments: Array<{ start: Point; end: Point }>;
-  type: 'boulevard' | 'avenue' | 'street' | 'lane';
+  bounds: { x: number; y: number; w: number; h: number };
+  type: 'boulevard' | 'avenue' | 'street';
 }
 
 export interface Park {
@@ -84,6 +84,8 @@ export interface Society {
   roads: Road[];
   parks: Park[];
   amenities: Amenity[];
+  boundary: Point[];
+  roundabout: { center: Point; radius: number };
 }
 
 export interface FilterState {

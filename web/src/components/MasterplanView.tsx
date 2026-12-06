@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useStore, Plot, STATUS_COLORS, formatArea } from '@/store/plotStore';
 import { ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-react';
 
-const PADDING = 100;
-const MIN_ZOOM = 0.1;
-const MAX_ZOOM = 3;
-const ZOOM_STEP = 0.15;
+const MIN_ZOOM = 0.08;
+const MAX_ZOOM = 2;
+const ZOOM_STEP = 0.12;
+const LABEL_ZOOM_THRESHOLD = 0.35;
 
 interface Transform {
   x: number;
@@ -23,13 +23,29 @@ export function MasterplanView() {
     setSelectedPlot, setHoveredPlot 
   } = useStore();
   
-  const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, scale: 0.3 });
+  const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, scale: 0.25 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const [initialized, setInitialized] = useState(false);
   
   const filteredPlots = getFilteredPlots();
-  const filteredIds = new Set(filteredPlots.map(p => p.id));
+  const filteredIds = useMemo(() => new Set(filteredPlots.map(p => p.id)), [filteredPlots]);
+  
+  // Fit to bounds on first load
+  useEffect(() => {
+    if (society && size.width > 0 && !initialized) {
+      const bounds = society.bounds;
+      const societyWidth = bounds[2] - bounds[0];
+      const societyHeight = bounds[3] - bounds[1];
+      const padding = 80;
+      const scaleX = (size.width - padding * 2) / societyWidth;
+      const scaleY = (size.height - padding * 2) / societyHeight;
+      const scale = Math.min(scaleX, scaleY, 0.5);
+      setTransform({ x: 0, y: 0, scale });
+      setInitialized(true);
+    }
+  }, [society, size, initialized]);
   
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -41,7 +57,11 @@ export function MasterplanView() {
     
     ctx.clearRect(0, 0, width, height);
     
-    ctx.fillStyle = '#f8fafc';
+    // Sky gradient background
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+    bgGrad.addColorStop(0, '#e0f2fe');
+    bgGrad.addColorStop(1, '#f0fdf4');
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, width, height);
     
     ctx.save();
@@ -52,228 +72,293 @@ export function MasterplanView() {
     const centerY = society.bounds[3] / 2;
     ctx.translate(-centerX, -centerY);
     
-    ctx.fillStyle = '#e2e8f0';
-    ctx.fillRect(-50, -50, society.bounds[2] + 100, society.bounds[3] + 100);
+    // Ground fill for entire society
+    ctx.fillStyle = '#f5f0e6'; // Soft warm beige
+    ctx.fillRect(-20, -20, society.bounds[2] + 40, society.bounds[3] + 40);
     
+    // Society boundary wall
+    ctx.strokeStyle = '#78716c';
+    ctx.lineWidth = 12;
+    ctx.strokeRect(0, 0, society.bounds[2], society.bounds[3]);
+    ctx.strokeStyle = '#a8a29e';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, society.bounds[2] - 4, society.bounds[3] - 4);
+    
+    // Draw roads with verges
     for (const road of society.roads) {
-      // Green verge along roads
-      ctx.strokeStyle = '#bbf7d0';
-      ctx.lineWidth = road.width + 20;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      const { x: rx, y: ry, w: rw, h: rh } = road.bounds;
       
-      ctx.beginPath();
-      for (const seg of road.segments) {
-        ctx.moveTo(seg.start.x, seg.start.y);
-        ctx.lineTo(seg.end.x, seg.end.y);
+      // Green verge (wider than road)
+      const vergeSize = 12;
+      ctx.fillStyle = '#bbf7d0';
+      if (rw > rh) {
+        ctx.fillRect(rx, ry - vergeSize, rw, rh + vergeSize * 2);
+      } else {
+        ctx.fillRect(rx - vergeSize, ry, rw + vergeSize * 2, rh);
       }
-      ctx.stroke();
       
-      // Asphalt road
-      ctx.strokeStyle = '#9ca3af';
-      ctx.lineWidth = road.width;
+      // Asphalt
+      ctx.fillStyle = '#78716c';
+      ctx.fillRect(rx, ry, rw, rh);
       
-      ctx.beginPath();
-      for (const seg of road.segments) {
-        ctx.moveTo(seg.start.x, seg.start.y);
-        ctx.lineTo(seg.end.x, seg.end.y);
-      }
-      ctx.stroke();
-      
-      // Center line
-      ctx.strokeStyle = '#fff';
+      // Center line dashes
+      ctx.strokeStyle = '#fafaf9';
       ctx.lineWidth = 2;
-      ctx.setLineDash([12, 18]);
+      ctx.setLineDash([15, 20]);
       ctx.beginPath();
-      for (const seg of road.segments) {
-        ctx.moveTo(seg.start.x, seg.start.y);
-        ctx.lineTo(seg.end.x, seg.end.y);
+      if (rw > rh) {
+        ctx.moveTo(rx, ry + rh / 2);
+        ctx.lineTo(rx + rw, ry + rh / 2);
+      } else {
+        ctx.moveTo(rx + rw / 2, ry);
+        ctx.lineTo(rx + rw / 2, ry + rh);
       }
       ctx.stroke();
       ctx.setLineDash([]);
     }
     
-    for (const park of society.parks) {
-      ctx.fillStyle = '#bbf7d0';
-      ctx.strokeStyle = '#22c55e';
-      ctx.lineWidth = 2;
+    // Roundabout
+    if (society.roundabout) {
+      const { center, radius } = society.roundabout;
       
+      // Outer circle (road)
       ctx.beginPath();
-      ctx.moveTo(park.polygon[0].x, park.polygon[0].y);
-      for (let i = 1; i < park.polygon.length; i++) {
-        ctx.lineTo(park.polygon[i].x, park.polygon[i].y);
-      }
-      ctx.closePath();
+      ctx.arc(center.x, center.y, radius + 30, 0, Math.PI * 2);
+      ctx.fillStyle = '#78716c';
       ctx.fill();
+      
+      // Inner landscaping
+      ctx.beginPath();
+      ctx.arc(center.x, center.y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#86efac';
+      ctx.fill();
+      
+      // Fountain in center
+      ctx.beginPath();
+      ctx.arc(center.x, center.y, 25, 0, Math.PI * 2);
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fill();
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.lineWidth = 3;
       ctx.stroke();
+    }
+    
+    // Parks
+    for (const park of society.parks) {
+      const [minX, minY, maxX, maxY] = park.bounds;
+      const pw = maxX - minX;
+      const ph = maxY - minY;
       
-      const parkW = park.bounds[2] - park.bounds[0];
-      const parkH = park.bounds[3] - park.bounds[1];
-      const treeCount = Math.floor((parkW * parkH) / 8000);
+      // Park grass
+      ctx.fillStyle = '#86efac';
+      ctx.fillRect(minX, minY, pw, ph);
       
+      // Park border
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(minX, minY, pw, ph);
+      
+      // Trees (varied)
+      const treeCount = Math.floor((pw * ph) / 1500);
       for (let i = 0; i < treeCount; i++) {
-        const tx = park.bounds[0] + 20 + Math.random() * (parkW - 40);
-        const ty = park.bounds[1] + 20 + Math.random() * (parkH - 40);
-        const r = 8 + Math.random() * 6;
+        const tx = minX + 15 + Math.random() * (pw - 30);
+        const ty = minY + 15 + Math.random() * (ph - 30);
+        const r = 8 + Math.random() * 8;
+        const hue = 125 + Math.random() * 20;
+        const light = 35 + Math.random() * 15;
         
         ctx.beginPath();
         ctx.arc(tx, ty, r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsl(${130 + Math.random() * 20}, 60%, ${45 + Math.random() * 15}%)`;
+        ctx.fillStyle = `hsl(${hue}, 55%, ${light}%)`;
         ctx.fill();
       }
       
-      if (scale > 0.15) {
-        ctx.fillStyle = '#059669';
-        ctx.font = `bold ${Math.max(12, 16 / scale)}px Inter, sans-serif`;
+      // Lake (if present)
+      if (park.features.includes('lake')) {
+        ctx.beginPath();
+        ctx.ellipse(park.centroid.x, park.centroid.y, pw * 0.25, ph * 0.2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fill();
+        ctx.strokeStyle = '#0ea5e9';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      
+      // Park name at low zoom
+      if (scale < LABEL_ZOOM_THRESHOLD) {
+        ctx.fillStyle = '#166534';
+        ctx.font = `bold ${Math.max(14, 18 / scale)}px Inter, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(park.name, park.centroid.x, park.centroid.y);
       }
     }
     
+    // Amenities
     for (const amenity of society.amenities) {
-      ctx.fillStyle = '#f3f4f6';
-      ctx.strokeStyle = '#9ca3af';
+      const [minX, minY, maxX, maxY] = amenity.bounds;
+      const aw = maxX - minX;
+      const ah = maxY - minY;
+      
+      // Building footprint
+      ctx.fillStyle = '#e7e5e4';
+      ctx.strokeStyle = '#78716c';
       ctx.lineWidth = 2;
+      ctx.fillRect(minX, minY, aw, ah);
+      ctx.strokeRect(minX, minY, aw, ah);
       
-      ctx.beginPath();
-      ctx.moveTo(amenity.polygon[0].x, amenity.polygon[0].y);
-      for (let i = 1; i < amenity.polygon.length; i++) {
-        ctx.lineTo(amenity.polygon[i].x, amenity.polygon[i].y);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      
-      ctx.font = `${24 / scale}px sans-serif`;
+      // Icon
+      ctx.font = `${Math.max(20, 30 / scale)}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(amenity.icon, amenity.centroid.x, amenity.centroid.y);
       
-      if (scale > 0.2) {
+      // Name at low zoom
+      if (scale < LABEL_ZOOM_THRESHOLD) {
         ctx.fillStyle = '#374151';
         ctx.font = `bold ${Math.max(10, 12 / scale)}px Inter, sans-serif`;
-        ctx.fillText(amenity.name, amenity.centroid.x, amenity.centroid.y + 20);
+        ctx.fillText(amenity.name, amenity.centroid.x, amenity.centroid.y + 25 / scale);
       }
     }
     
+    // Plots
     for (const plot of society.plots) {
       const isFiltered = filteredIds.has(plot.id);
       const isSelected = selectedPlot?.id === plot.id;
       const isHovered = hoveredPlot?.id === plot.id;
       
       if (!isFiltered && !isSelected) {
-        ctx.globalAlpha = 0.3;
+        ctx.globalAlpha = 0.4;
       }
       
-      let fillColor = '#fef3c7';
+      const [minX, minY, maxX, maxY] = plot.bounds;
+      const pw = maxX - minX;
+      const ph = maxY - minY;
+      
+      // Plot fill - soft beige with status tint
+      let fillColor = '#fef7ed';
       if (plot.type === 'commercial') {
-        fillColor = '#e0e7ff';
+        fillColor = '#ede9fe';
       } else if (isSelected) {
-        fillColor = '#DCEBFF';
+        fillColor = '#dbeafe';
       } else if (isHovered) {
-        fillColor = '#fef9c3';
+        fillColor = '#fef3c7';
       }
       
       ctx.fillStyle = fillColor;
-      ctx.strokeStyle = isSelected ? '#3b82f6' : isHovered ? '#fbbf24' : '#d4d4d4';
-      ctx.lineWidth = isSelected ? 3 : isHovered ? 2 : 1;
+      ctx.fillRect(minX, minY, pw, ph);
       
+      // Plot outline
+      ctx.strokeStyle = isSelected ? '#3b82f6' : isHovered ? '#f59e0b' : '#d6d3d1';
+      ctx.lineWidth = isSelected ? 3 : isHovered ? 2 : 1;
+      ctx.strokeRect(minX, minY, pw, ph);
+      
+      // Status dot (small, in corner) - scale with zoom
+      const plotMinDim = Math.min(pw, ph);
+      const dotSize = Math.min(Math.max(2, plotMinDim * 0.08), 8);
       ctx.beginPath();
-      ctx.moveTo(plot.polygon[0].x, plot.polygon[0].y);
-      for (let i = 1; i < plot.polygon.length; i++) {
-        ctx.lineTo(plot.polygon[i].x, plot.polygon[i].y);
-      }
-      ctx.closePath();
+      ctx.arc(minX + dotSize + 2, minY + dotSize + 2, dotSize, 0, Math.PI * 2);
+      ctx.fillStyle = STATUS_COLORS[plot.status];
       ctx.fill();
-      ctx.stroke();
       
       ctx.globalAlpha = 1;
     }
     
-    if (scale > 0.25) {
+    // Plot labels (only at high zoom, with collision culling)
+    if (scale >= LABEL_ZOOM_THRESHOLD) {
+      ctx.fillStyle = '#374151';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      
+      const labeledCells = new Set<string>();
+      const cellSize = 40 / scale;
+      
       for (const plot of society.plots) {
         if (!filteredIds.has(plot.id) && selectedPlot?.id !== plot.id) continue;
         
-        ctx.fillStyle = '#374151';
-        ctx.font = `bold ${Math.max(8, 10 / scale)}px Inter, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(String(plot.number), plot.centroid.x, plot.centroid.y - 5);
+        // Collision culling: skip if cell already has label
+        const cellKey = `${Math.floor(plot.centroid.x / cellSize)},${Math.floor(plot.centroid.y / cellSize)}`;
+        if (labeledCells.has(cellKey)) continue;
+        labeledCells.add(cellKey);
         
+        const [minX, minY, maxX, maxY] = plot.bounds;
+        const pw = maxX - minX;
+        const ph = maxY - minY;
+        
+        // Size font to fit in plot
+        const maxFontSize = Math.min(pw * 0.4, ph * 0.3, 14);
+        const fontSize = Math.max(8, maxFontSize);
+        
+        ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+        ctx.fillText(String(plot.number), plot.centroid.x, plot.centroid.y - 4);
+        
+        ctx.font = `${fontSize * 0.7}px Inter, sans-serif`;
         ctx.fillStyle = '#6b7280';
-        ctx.font = `${Math.max(6, 8 / scale)}px Inter, sans-serif`;
         ctx.fillText(formatArea(plot.marla), plot.centroid.x, plot.centroid.y + 8);
+        ctx.fillStyle = '#374151';
       }
     }
     
-    // Only show status pins at medium zoom (0.2-0.5) and limit count
-    if (scale >= 0.2 && scale < 0.5) {
-      const visiblePlots = society.plots.filter(p => filteredIds.has(p.id)).slice(0, 200);
-      for (const plot of visiblePlots) {
-        const pinSize = Math.max(3, 5 / scale);
-        ctx.beginPath();
-        ctx.arc(plot.centroid.x, plot.centroid.y, pinSize, 0, Math.PI * 2);
-        ctx.fillStyle = '#fff';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(plot.centroid.x, plot.centroid.y, pinSize - 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = STATUS_COLORS[plot.status];
-        ctx.fill();
-      }
-    }
-    
-    if (scale > 0.15) {
+    // Block names at low zoom
+    if (scale < 0.3) {
       ctx.fillStyle = '#1f2937';
-      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.font = `bold ${Math.max(24, 32 / scale)}px Inter, sans-serif`;
       ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       
-      ctx.fillText('Block A', 700, 2400);
-      ctx.fillText('Block B', 2100, 2400);
-      ctx.fillText('Block C', 700, 1000);
-      ctx.fillText('Block D', 2100, 1000);
+      const boulevard = society.roads.find(r => r.type === 'boulevard');
+      const avenue = society.roads.find(r => r.type === 'avenue');
+      if (boulevard && avenue) {
+        const bx = boulevard.bounds.x + boulevard.bounds.w / 2;
+        const ay = avenue.bounds.y + avenue.bounds.h / 2;
+        
+        ctx.fillText('Block A', bx / 2, (ay + society.bounds[3]) / 2);
+        ctx.fillText('Block B', (bx + society.bounds[2]) / 2, (ay + society.bounds[3]) / 2);
+        ctx.fillText('Block C', bx / 2, ay / 2);
+        ctx.fillText('Block D', (bx + society.bounds[2]) / 2, ay / 2);
+      }
     }
     
     ctx.restore();
     
+    // Scale bar
     ctx.fillStyle = '#fff';
-    ctx.strokeStyle = '#e5e7eb';
+    ctx.strokeStyle = '#d4d4d4';
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(width - 120, height - 60, 100, 40, 8);
+    ctx.roundRect(width - 130, height - 55, 115, 40, 8);
     ctx.fill();
     ctx.stroke();
     
-    const scaleBarLength = 100 * scale;
-    const realFeet = 100 / scale;
-    
     ctx.fillStyle = '#374151';
-    ctx.fillRect(width - 110, height - 45, 80, 4);
+    ctx.fillRect(width - 120, height - 42, 90, 5);
     
-    ctx.font = '10px Inter, sans-serif';
+    const realFeet = Math.round(90 / scale);
+    ctx.font = '11px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`${Math.round(realFeet)} ft`, width - 70, height - 30);
+    ctx.fillText(`${realFeet} ft`, width - 75, height - 25);
     
+    // Compass
     ctx.save();
     ctx.translate(50, height - 50);
     ctx.beginPath();
-    ctx.moveTo(0, -20);
-    ctx.lineTo(5, -10);
-    ctx.lineTo(-5, -10);
+    ctx.moveTo(0, -22);
+    ctx.lineTo(6, -8);
+    ctx.lineTo(-6, -8);
     ctx.closePath();
-    ctx.fillStyle = '#ef4444';
+    ctx.fillStyle = '#dc2626';
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(0, 20);
-    ctx.lineTo(5, 10);
-    ctx.lineTo(-5, 10);
+    ctx.moveTo(0, 22);
+    ctx.lineTo(6, 8);
+    ctx.lineTo(-6, 8);
     ctx.closePath();
     ctx.fillStyle = '#e5e7eb';
     ctx.fill();
-    ctx.font = 'bold 10px Inter, sans-serif';
+    ctx.font = 'bold 11px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#374151';
-    ctx.fillText('N', 0, -25);
+    ctx.fillText('N', 0, -28);
     ctx.restore();
     
   }, [society, transform, filteredIds, selectedPlot, hoveredPlot]);
@@ -320,16 +405,7 @@ export function MasterplanView() {
     for (const plot of society.plots) {
       const [minX, minY, maxX, maxY] = plot.bounds;
       if (wx >= minX && wx <= maxX && wy >= minY && wy <= maxY) {
-        const poly = plot.polygon;
-        let inside = false;
-        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-          const xi = poly[i].x, yi = poly[i].y;
-          const xj = poly[j].x, yj = poly[j].y;
-          if (((yi > wy) !== (yj > wy)) && (wx < (xj - xi) * (wy - yi) / (yj - yi) + xi)) {
-            inside = !inside;
-          }
-        }
-        if (inside) return plot;
+        return plot;
       }
     }
     return null;
@@ -357,9 +433,7 @@ export function MasterplanView() {
     }
   };
   
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
+  const handleMouseUp = () => setIsDragging(false);
   
   const handleClick = (e: React.MouseEvent) => {
     const rect = canvasRef.current?.getBoundingClientRect();
@@ -381,10 +455,17 @@ export function MasterplanView() {
   
   const zoomIn = () => setTransform(t => ({ ...t, scale: Math.min(MAX_ZOOM, t.scale + ZOOM_STEP) }));
   const zoomOut = () => setTransform(t => ({ ...t, scale: Math.max(MIN_ZOOM, t.scale - ZOOM_STEP) }));
-  const reset = () => setTransform({ x: 0, y: 0, scale: 0.3 });
+  const reset = () => {
+    if (society && size.width > 0) {
+      const padding = 80;
+      const scaleX = (size.width - padding * 2) / society.bounds[2];
+      const scaleY = (size.height - padding * 2) / society.bounds[3];
+      setTransform({ x: 0, y: 0, scale: Math.min(scaleX, scaleY, 0.5) });
+    }
+  };
   
   return (
-    <div ref={containerRef} className="h-full w-full relative bg-slate-100">
+    <div ref={containerRef} className="h-full w-full relative">
       <canvas
         ref={canvasRef}
         onMouseDown={handleMouseDown}
@@ -397,7 +478,7 @@ export function MasterplanView() {
         style={{ touchAction: 'none' }}
       />
       
-      <div className="absolute top-4 right-4 flex flex-col gap-1 bg-white rounded-xl shadow-lg p-1.5">
+      <div className="absolute top-4 right-4 flex flex-col gap-1 bg-white/95 backdrop-blur-sm rounded-xl shadow-lg p-1.5">
         <button onClick={zoomIn} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Zoom in">
           <ZoomIn className="w-5 h-5 text-gray-600" />
         </button>
@@ -405,8 +486,8 @@ export function MasterplanView() {
           <ZoomOut className="w-5 h-5 text-gray-600" />
         </button>
         <div className="w-full h-px bg-gray-200" />
-        <button onClick={reset} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Reset view">
-          <RotateCcw className="w-5 h-5 text-gray-600" />
+        <button onClick={reset} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Fit to view">
+          <Maximize2 className="w-5 h-5 text-gray-600" />
         </button>
       </div>
     </div>
