@@ -35,6 +35,11 @@
       "width": 2000,
       "height": 1400,
       "path": "/data/masterplan.png"
+    },
+    "calibration": {
+      "pixels_per_foot": 2.25,
+      "reference": "40ft road width = ~90 pixels",
+      "sq_ft_per_marla": 225
     }
   },
   "features": [
@@ -130,9 +135,9 @@
           158,
           164
         ],
-        "area_sqft": 77,
-        "area_marla": 0.3,
-        "area_label": "~77 sq ft",
+        "area_sqft": 458,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 1"
       }
@@ -189,11 +194,11 @@
           260,
           40
         ],
-        "area_sqft": 102,
-        "area_marla": 0.4,
-        "area_label": "~102 sq ft",
+        "area_sqft": 610,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": true,
-        "display_number": "83"
+        "display_number": "Plot 83"
       }
     },
     {
@@ -272,9 +277,9 @@
           474,
           59
         ],
-        "area_sqft": 53,
-        "area_marla": 0.2,
-        "area_label": "~53 sq ft",
+        "area_sqft": 314,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": false,
         "display_number": "Plot 3"
       }
@@ -347,9 +352,9 @@
           1431,
           578
         ],
-        "area_sqft": 4103,
-        "area_marla": 15.1,
-        "area_label": "~15.1 marla",
+        "area_sqft": 24517,
+        "area_marla": 109.0,
+        "area_label": "~109.0 marla",
         "verified": false,
         "display_number": "Plot 4"
       }
@@ -406,9 +411,9 @@
           712,
           43
         ],
-        "area_sqft": 26,
-        "area_marla": 0.1,
-        "area_label": "~26 sq ft",
+        "area_sqft": 153,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 5"
       }
@@ -465,9 +470,9 @@
           1118,
           282
         ],
-        "area_sqft": 2036,
-        "area_marla": 7.5,
-        "area_label": "~7.5 marla",
+        "area_sqft": 12166,
+        "area_marla": 54.1,
+        "area_label": "~54.1 marla",
         "verified": false,
         "display_number": "Plot 6"
       }
@@ -520,9 +525,9 @@
           1309,
           42
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 112,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 7"
       }
@@ -591,9 +596,9 @@
           1367,
           66
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 140,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 8"
       }
@@ -654,11 +659,11 @@
           1676,
           281
         ],
-        "area_sqft": 541,
-        "area_marla": 2.0,
-        "area_label": "~2.0 marla",
+        "area_sqft": 3234,
+        "area_marla": 14.4,
+        "area_label": "~14.4 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -721,9 +726,9 @@
           1818,
           76
         ],
-        "area_sqft": 216,
-        "area_marla": 0.8,
-        "area_label": "~216 sq ft",
+        "area_sqft": 1294,
+        "area_marla": 5.7,
+        "area_label": "~5.7 marla",
         "verified": false,
         "display_number": "Plot 10"
       }
@@ -784,9 +789,9 @@
           1999,
           71
         ],
-        "area_sqft": 97,
-        "area_marla": 0.4,
-        "area_label": "~97 sq ft",
+        "area_sqft": 577,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 11"
       }
@@ -839,9 +844,9 @@
           1999,
           25
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 135,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 12"
       }
@@ -894,9 +899,9 @@
           571,
           55
         ],
-        "area_sqft": 35,
-        "area_marla": 0.1,
-        "area_label": "~35 sq ft",
+        "area_sqft": 210,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 13"
       }
@@ -965,11 +970,11 @@
           24,
           56
         ],
-        "area_sqft": 30,
-        "area_marla": 0.1,
-        "area_label": "~30 sq ft",
+        "area_sqft": 177,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -1028,11 +1033,11 @@
           112,
           57
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 633,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": true,
-        "display_number": "90"
+        "display_number": "Plot 90"
       }
     },
     {
@@ -1087,9 +1092,9 @@
           1352,
           61
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 107,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 16"
       }
@@ -1158,9 +1163,9 @@
           1413,
           82
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 108,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 17"
       }
@@ -1249,9 +1254,9 @@
           502,
           108
         ],
-        "area_sqft": 69,
-        "area_marla": 0.3,
-        "area_label": "~69 sq ft",
+        "area_sqft": 412,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 18"
       }
@@ -1308,9 +1313,9 @@
           1397,
           80
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 117,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 19"
       }
@@ -1379,9 +1384,9 @@
           1458,
           100
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 133,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 20"
       }
@@ -1446,9 +1451,9 @@
           624,
           80
         ],
-        "area_sqft": 11,
-        "area_marla": 0.0,
-        "area_label": "~11 sq ft",
+        "area_sqft": 65,
+        "area_marla": 0.3,
+        "area_label": "~0.3 marla",
         "verified": false,
         "display_number": "Plot 21"
       }
@@ -1509,9 +1514,9 @@
           1780,
           149
         ],
-        "area_sqft": 233,
-        "area_marla": 0.9,
-        "area_label": "~233 sq ft",
+        "area_sqft": 1392,
+        "area_marla": 6.2,
+        "area_label": "~6.2 marla",
         "verified": false,
         "display_number": "Plot 22"
       }
@@ -1572,11 +1577,11 @@
           259,
           89
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 598,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": true,
-        "display_number": "1"
+        "display_number": "Plot 1"
       }
     },
     {
@@ -1639,9 +1644,9 @@
           1442,
           98
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 121,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 24"
       }
@@ -1702,9 +1707,9 @@
           1509,
           144
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 94,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 25"
       }
@@ -1757,9 +1762,9 @@
           606,
           102
         ],
-        "area_sqft": 38,
-        "area_marla": 0.1,
-        "area_label": "~38 sq ft",
+        "area_sqft": 229,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 26"
       }
@@ -1820,11 +1825,11 @@
           1980,
           116
         ],
-        "area_sqft": 94,
-        "area_marla": 0.3,
-        "area_label": "~94 sq ft",
+        "area_sqft": 563,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": true,
-        "display_number": "1067"
+        "display_number": "Plot 1067"
       }
     },
     {
@@ -1891,11 +1896,11 @@
           23,
           105
         ],
-        "area_sqft": 30,
-        "area_marla": 0.1,
-        "area_label": "~30 sq ft",
+        "area_sqft": 177,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -1958,9 +1963,9 @@
           111,
           107
         ],
-        "area_sqft": 91,
-        "area_marla": 0.3,
-        "area_label": "~91 sq ft",
+        "area_sqft": 546,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 29"
       }
@@ -2013,9 +2018,9 @@
           1491,
           170
         ],
-        "area_sqft": 43,
-        "area_marla": 0.2,
-        "area_label": "~43 sq ft",
+        "area_sqft": 258,
+        "area_marla": 1.1,
+        "area_label": "~1.1 marla",
         "verified": false,
         "display_number": "Plot 30"
       }
@@ -2076,9 +2081,9 @@
           356,
           180
         ],
-        "area_sqft": 171,
-        "area_marla": 0.6,
-        "area_label": "~171 sq ft",
+        "area_sqft": 1021,
+        "area_marla": 4.5,
+        "area_label": "~4.5 marla",
         "verified": false,
         "display_number": "Plot 31"
       }
@@ -2143,9 +2148,9 @@
           530,
           139
         ],
-        "area_sqft": 96,
-        "area_marla": 0.4,
-        "area_label": "~96 sq ft",
+        "area_sqft": 574,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 32"
       }
@@ -2214,9 +2219,9 @@
           649,
           148
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 98,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 33"
       }
@@ -2301,9 +2306,9 @@
           1576,
           141
         ],
-        "area_sqft": 26,
-        "area_marla": 0.1,
-        "area_label": "~26 sq ft",
+        "area_sqft": 157,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 34"
       }
@@ -2364,9 +2369,9 @@
           1999,
           132
         ],
-        "area_sqft": 24,
-        "area_marla": 0.1,
-        "area_label": "~24 sq ft",
+        "area_sqft": 146,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 35"
       }
@@ -2455,9 +2460,9 @@
           1682,
           158
         ],
-        "area_sqft": 83,
-        "area_marla": 0.3,
-        "area_label": "~83 sq ft",
+        "area_sqft": 499,
+        "area_marla": 2.2,
+        "area_label": "~2.2 marla",
         "verified": false,
         "display_number": "Plot 36"
       }
@@ -2510,9 +2515,9 @@
           1960,
           162
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 620,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 37"
       }
@@ -2565,11 +2570,11 @@
           258,
           138
         ],
-        "area_sqft": 110,
-        "area_marla": 0.4,
-        "area_label": "~110 sq ft",
+        "area_sqft": 656,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "81"
+        "display_number": "Plot 81"
       }
     },
     {
@@ -2620,9 +2625,9 @@
           634,
           151
         ],
-        "area_sqft": 31,
-        "area_marla": 0.1,
-        "area_label": "~31 sq ft",
+        "area_sqft": 184,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 39"
       }
@@ -2679,9 +2684,9 @@
           1228,
           131
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 133,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 40"
       }
@@ -2754,9 +2759,9 @@
           555,
           187
         ],
-        "area_sqft": 87,
-        "area_marla": 0.3,
-        "area_label": "~87 sq ft",
+        "area_sqft": 518,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 41"
       }
@@ -2809,11 +2814,11 @@
           22,
           154
         ],
-        "area_sqft": 29,
-        "area_marla": 0.1,
-        "area_label": "~29 sq ft",
+        "area_sqft": 174,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -2868,11 +2873,11 @@
           110,
           156
         ],
-        "area_sqft": 107,
-        "area_marla": 0.4,
-        "area_label": "~107 sq ft",
+        "area_sqft": 642,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "92"
+        "display_number": "Plot 92"
       }
     },
     {
@@ -2943,9 +2948,9 @@
           1313,
           159
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 109,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 44"
       }
@@ -3006,9 +3011,9 @@
           685,
           171
         ],
-        "area_sqft": 12,
-        "area_marla": 0.0,
-        "area_label": "~12 sq ft",
+        "area_sqft": 74,
+        "area_marla": 0.3,
+        "area_label": "~0.3 marla",
         "verified": false,
         "display_number": "Plot 45"
       }
@@ -3061,9 +3066,9 @@
           1763,
           194
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 635,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 46"
       }
@@ -3116,9 +3121,9 @@
           1300,
           168
         ],
-        "area_sqft": 31,
-        "area_marla": 0.1,
-        "area_label": "~31 sq ft",
+        "area_sqft": 187,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 47"
       }
@@ -3199,11 +3204,11 @@
           1999,
           186
         ],
-        "area_sqft": 37,
-        "area_marla": 0.1,
-        "area_label": "~37 sq ft",
+        "area_sqft": 223,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -3254,9 +3259,9 @@
           1662,
           203
         ],
-        "area_sqft": 118,
-        "area_marla": 0.4,
-        "area_label": "~118 sq ft",
+        "area_sqft": 704,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": false,
         "display_number": "Plot 49"
       }
@@ -3325,9 +3330,9 @@
           375,
           200
         ],
-        "area_sqft": 48,
-        "area_marla": 0.2,
-        "area_label": "~48 sq ft",
+        "area_sqft": 287,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 50"
       }
@@ -3380,9 +3385,9 @@
           669,
           190
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 188,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 51"
       }
@@ -3439,9 +3444,9 @@
           1940,
           206
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 618,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 52"
       }
@@ -3494,11 +3499,11 @@
           256,
           187
         ],
-        "area_sqft": 107,
-        "area_marla": 0.4,
-        "area_label": "~107 sq ft",
+        "area_sqft": 641,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": true,
-        "display_number": "80"
+        "display_number": "Plot 80"
       }
     },
     {
@@ -3553,9 +3558,9 @@
           1205,
           174
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 90,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 54"
       }
@@ -3624,9 +3629,9 @@
           730,
           222
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 129,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 55"
       }
@@ -3691,9 +3696,9 @@
           582,
           215
         ],
-        "area_sqft": 86,
-        "area_marla": 0.3,
-        "area_label": "~86 sq ft",
+        "area_sqft": 512,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 56"
       }
@@ -3746,9 +3751,9 @@
           21,
           204
         ],
-        "area_sqft": 27,
-        "area_marla": 0.1,
-        "area_label": "~27 sq ft",
+        "area_sqft": 162,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 57"
       }
@@ -3813,11 +3818,11 @@
           108,
           205
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 605,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": true,
-        "display_number": "93"
+        "display_number": "Plot 93"
       }
     },
     {
@@ -3900,9 +3905,9 @@
           412,
           240
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 373,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 59"
       }
@@ -3955,9 +3960,9 @@
           713,
           223
         ],
-        "area_sqft": 34,
-        "area_marla": 0.1,
-        "area_label": "~34 sq ft",
+        "area_sqft": 205,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 60"
       }
@@ -4026,9 +4031,9 @@
           1293,
           207
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 107,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 61"
       }
@@ -4097,9 +4102,9 @@
           1202,
           216
         ],
-        "area_sqft": 13,
-        "area_marla": 0.0,
-        "area_label": "~13 sq ft",
+        "area_sqft": 77,
+        "area_marla": 0.3,
+        "area_label": "~0.3 marla",
         "verified": false,
         "display_number": "Plot 62"
       }
@@ -4176,11 +4181,11 @@
           1743,
           231
         ],
-        "area_sqft": 68,
-        "area_marla": 0.2,
-        "area_label": "~68 sq ft",
+        "area_sqft": 406,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": true,
-        "display_number": "087"
+        "display_number": "Plot 087"
       }
     },
     {
@@ -4235,9 +4240,9 @@
           330,
           299
         ],
-        "area_sqft": 198,
-        "area_marla": 0.7,
-        "area_label": "~198 sq ft",
+        "area_sqft": 1185,
+        "area_marla": 5.3,
+        "area_label": "~5.3 marla",
         "verified": false,
         "display_number": "Plot 64"
       }
@@ -4310,11 +4315,11 @@
           1999,
           239
         ],
-        "area_sqft": 52,
-        "area_marla": 0.2,
-        "area_label": "~52 sq ft",
+        "area_sqft": 308,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": true,
-        "display_number": "9"
+        "display_number": "Plot 9"
       }
     },
     {
@@ -4385,9 +4390,9 @@
           774,
           254
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 104,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 66"
       }
@@ -4440,9 +4445,9 @@
           1643,
           248
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 651,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 67"
       }
@@ -4495,9 +4500,9 @@
           1276,
           211
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 96,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 68"
       }
@@ -4550,9 +4555,9 @@
           1920,
           251
         ],
-        "area_sqft": 102,
-        "area_marla": 0.4,
-        "area_label": "~102 sq ft",
+        "area_sqft": 610,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 69"
       }
@@ -4625,9 +4630,9 @@
           607,
           261
         ],
-        "area_sqft": 83,
-        "area_marla": 0.3,
-        "area_label": "~83 sq ft",
+        "area_sqft": 493,
+        "area_marla": 2.2,
+        "area_label": "~2.2 marla",
         "verified": false,
         "display_number": "Plot 70"
       }
@@ -4680,9 +4685,9 @@
           1430,
           216
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 127,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 71"
       }
@@ -4743,9 +4748,9 @@
           1184,
           217
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 105,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 72"
       }
@@ -4814,9 +4819,9 @@
           252,
           269
         ],
-        "area_sqft": 113,
-        "area_marla": 0.4,
-        "area_label": "~113 sq ft",
+        "area_sqft": 676,
+        "area_marla": 3.0,
+        "area_label": "~3.0 marla",
         "verified": false,
         "display_number": "Plot 73"
       }
@@ -4869,9 +4874,9 @@
           757,
           256
         ],
-        "area_sqft": 34,
-        "area_marla": 0.1,
-        "area_label": "~34 sq ft",
+        "area_sqft": 201,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 74"
       }
@@ -4928,9 +4933,9 @@
           433,
           283
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 636,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 75"
       }
@@ -4999,9 +5004,9 @@
           1272,
           256
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 96,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 76"
       }
@@ -5054,9 +5059,9 @@
           20,
           253
         ],
-        "area_sqft": 26,
-        "area_marla": 0.1,
-        "area_label": "~26 sq ft",
+        "area_sqft": 158,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 77"
       }
@@ -5109,11 +5114,11 @@
           108,
           254
         ],
-        "area_sqft": 110,
-        "area_marla": 0.4,
-        "area_label": "~110 sq ft",
+        "area_sqft": 656,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "94"
+        "display_number": "Plot 94"
       }
     },
     {
@@ -5172,9 +5177,9 @@
           818,
           286
         ],
-        "area_sqft": 25,
-        "area_marla": 0.1,
-        "area_label": "~25 sq ft",
+        "area_sqft": 148,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 79"
       }
@@ -5251,9 +5256,9 @@
           1423,
           262
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 96,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 80"
       }
@@ -5318,9 +5323,9 @@
           1719,
           284
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 606,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 81"
       }
@@ -5385,9 +5390,9 @@
           649,
           285
         ],
-        "area_sqft": 80,
-        "area_marla": 0.3,
-        "area_label": "~80 sq ft",
+        "area_sqft": 475,
+        "area_marla": 2.1,
+        "area_label": "~2.1 marla",
         "verified": false,
         "display_number": "Plot 82"
       }
@@ -5472,9 +5477,9 @@
           1995,
           279
         ],
-        "area_sqft": 49,
-        "area_marla": 0.2,
-        "area_label": "~49 sq ft",
+        "area_sqft": 291,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 83"
       }
@@ -5535,9 +5540,9 @@
           1623,
           293
         ],
-        "area_sqft": 125,
-        "area_marla": 0.5,
-        "area_label": "~125 sq ft",
+        "area_sqft": 746,
+        "area_marla": 3.3,
+        "area_label": "~3.3 marla",
         "verified": false,
         "display_number": "Plot 84"
       }
@@ -5598,9 +5603,9 @@
           1255,
           254
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 101,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 85"
       }
@@ -5653,9 +5658,9 @@
           800,
           289
         ],
-        "area_sqft": 33,
-        "area_marla": 0.1,
-        "area_label": "~33 sq ft",
+        "area_sqft": 196,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 86"
       }
@@ -5708,9 +5713,9 @@
           1405,
           260
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 100,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 87"
       }
@@ -5763,11 +5768,11 @@
           1900,
           296
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 594,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": true,
-        "display_number": "957"
+        "display_number": "Plot 957"
       }
     },
     {
@@ -5846,9 +5851,9 @@
           621,
           370
         ],
-        "area_sqft": 35,
-        "area_marla": 0.1,
-        "area_label": "~35 sq ft",
+        "area_sqft": 212,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 89"
       }
@@ -5905,9 +5910,9 @@
           371,
           338
         ],
-        "area_sqft": 147,
-        "area_marla": 0.5,
-        "area_label": "~147 sq ft",
+        "area_sqft": 876,
+        "area_marla": 3.9,
+        "area_label": "~3.9 marla",
         "verified": false,
         "display_number": "Plot 90"
       }
@@ -5980,9 +5985,9 @@
           679,
           315
         ],
-        "area_sqft": 85,
-        "area_marla": 0.3,
-        "area_label": "~85 sq ft",
+        "area_sqft": 507,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 91"
       }
@@ -6043,9 +6048,9 @@
           860,
           310
         ],
-        "area_sqft": 14,
-        "area_marla": 0.1,
-        "area_label": "~14 sq ft",
+        "area_sqft": 85,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 92"
       }
@@ -6102,9 +6107,9 @@
           472,
           324
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 602,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 93"
       }
@@ -6173,9 +6178,9 @@
           1252,
           295
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 130,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 94"
       }
@@ -6252,9 +6257,9 @@
           1402,
           316
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 122,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 95"
       }
@@ -6307,9 +6312,9 @@
           842,
           320
         ],
-        "area_sqft": 33,
-        "area_marla": 0.1,
-        "area_label": "~33 sq ft",
+        "area_sqft": 197,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 96"
       }
@@ -6362,9 +6367,9 @@
           19,
           302
         ],
-        "area_sqft": 25,
-        "area_marla": 0.1,
-        "area_label": "~25 sq ft",
+        "area_sqft": 148,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 97"
       }
@@ -6425,11 +6430,11 @@
           107,
           304
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 635,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": true,
-        "display_number": "95"
+        "display_number": "Plot 95"
       }
     },
     {
@@ -6488,9 +6493,9 @@
           1703,
           321
         ],
-        "area_sqft": 94,
-        "area_marla": 0.3,
-        "area_label": "~94 sq ft",
+        "area_sqft": 560,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 99"
       }
@@ -6567,9 +6572,9 @@
           1981,
           329
         ],
-        "area_sqft": 59,
-        "area_marla": 0.2,
-        "area_label": "~59 sq ft",
+        "area_sqft": 355,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 100"
       }
@@ -6630,9 +6635,9 @@
           1603,
           337
         ],
-        "area_sqft": 126,
-        "area_marla": 0.5,
-        "area_label": "~126 sq ft",
+        "area_sqft": 756,
+        "area_marla": 3.4,
+        "area_label": "~3.4 marla",
         "verified": false,
         "display_number": "Plot 101"
       }
@@ -6689,9 +6694,9 @@
           1234,
           297
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 92,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 102"
       }
@@ -6764,9 +6769,9 @@
           718,
           361
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 616,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 103"
       }
@@ -6827,9 +6832,9 @@
           904,
           344
         ],
-        "area_sqft": 14,
-        "area_marla": 0.1,
-        "area_label": "~14 sq ft",
+        "area_sqft": 85,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 104"
       }
@@ -6882,9 +6887,9 @@
           1144,
           302
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 104,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 105"
       }
@@ -6941,9 +6946,9 @@
           1385,
           303
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 99,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 106"
       }
@@ -6996,9 +7001,9 @@
           1880,
           341
         ],
-        "area_sqft": 102,
-        "area_marla": 0.4,
-        "area_label": "~102 sq ft",
+        "area_sqft": 611,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 107"
       }
@@ -7051,9 +7056,9 @@
           886,
           349
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 192,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 108"
       }
@@ -7126,11 +7131,11 @@
           497,
           364
         ],
-        "area_sqft": 59,
-        "area_marla": 0.2,
-        "area_label": "~59 sq ft",
+        "area_sqft": 350,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": true,
-        "display_number": "84"
+        "display_number": "Plot 84"
       }
     },
     {
@@ -7197,9 +7202,9 @@
           1231,
           337
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 108,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 110"
       }
@@ -7260,9 +7265,9 @@
           406,
           368
         ],
-        "area_sqft": 107,
-        "area_marla": 0.4,
-        "area_label": "~107 sq ft",
+        "area_sqft": 639,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 111"
       }
@@ -7339,9 +7344,9 @@
           753,
           383
         ],
-        "area_sqft": 96,
-        "area_marla": 0.4,
-        "area_label": "~96 sq ft",
+        "area_sqft": 571,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 112"
       }
@@ -7414,9 +7419,9 @@
           1140,
           343
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 89,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 113"
       }
@@ -7485,11 +7490,11 @@
           946,
           380
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 122,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": true,
-        "display_number": "10"
+        "display_number": "Plot 10"
       }
     },
     {
@@ -7548,9 +7553,9 @@
           1582,
           383
         ],
-        "area_sqft": 126,
-        "area_marla": 0.5,
-        "area_label": "~126 sq ft",
+        "area_sqft": 753,
+        "area_marla": 3.3,
+        "area_label": "~3.3 marla",
         "verified": false,
         "display_number": "Plot 115"
       }
@@ -7627,9 +7632,9 @@
           1680,
           374
         ],
-        "area_sqft": 77,
-        "area_marla": 0.3,
-        "area_label": "~77 sq ft",
+        "area_sqft": 459,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 116"
       }
@@ -7682,9 +7687,9 @@
           18,
           351
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 138,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 117"
       }
@@ -7741,9 +7746,9 @@
           1214,
           340
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 105,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 118"
       }
@@ -7816,9 +7821,9 @@
           1959,
           377
         ],
-        "area_sqft": 65,
-        "area_marla": 0.2,
-        "area_label": "~65 sq ft",
+        "area_sqft": 387,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 119"
       }
@@ -7875,11 +7880,11 @@
           106,
           353
         ],
-        "area_sqft": 110,
-        "area_marla": 0.4,
-        "area_label": "~110 sq ft",
+        "area_sqft": 655,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "96"
+        "display_number": "Plot 96"
       }
     },
     {
@@ -7930,9 +7935,9 @@
           1123,
           351
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 121,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 121"
       }
@@ -7989,9 +7994,9 @@
           1364,
           344
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 99,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 122"
       }
@@ -8068,9 +8073,9 @@
           525,
           401
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 370,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 123"
       }
@@ -8123,9 +8128,9 @@
           929,
           380
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 194,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 124"
       }
@@ -8186,9 +8191,9 @@
           792,
           401
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 601,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 125"
       }
@@ -8245,9 +8250,9 @@
           1861,
           386
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 620,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 126"
       }
@@ -8312,9 +8317,9 @@
           1211,
           382
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 126,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 127"
       }
@@ -8375,9 +8380,9 @@
           442,
           426
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 653,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 128"
       }
@@ -8446,9 +8451,9 @@
           1360,
           392
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 111,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 129"
       }
@@ -8501,9 +8506,9 @@
           972,
           410
         ],
-        "area_sqft": 33,
-        "area_marla": 0.1,
-        "area_label": "~33 sq ft",
+        "area_sqft": 196,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 130"
       }
@@ -8572,9 +8577,9 @@
           831,
           423
         ],
-        "area_sqft": 81,
-        "area_marla": 0.3,
-        "area_label": "~81 sq ft",
+        "area_sqft": 484,
+        "area_marla": 2.1,
+        "area_label": "~2.1 marla",
         "verified": false,
         "display_number": "Plot 131"
       }
@@ -8631,11 +8636,11 @@
           1663,
           414
         ],
-        "area_sqft": 102,
-        "area_marla": 0.4,
-        "area_label": "~102 sq ft",
+        "area_sqft": 607,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": true,
-        "display_number": "47"
+        "display_number": "Plot 47"
       }
     },
     {
@@ -8694,9 +8699,9 @@
           1190,
           394
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 188,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 133"
       }
@@ -8781,9 +8786,9 @@
           1941,
           420
         ],
-        "area_sqft": 69,
-        "area_marla": 0.3,
-        "area_label": "~69 sq ft",
+        "area_sqft": 413,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 134"
       }
@@ -8836,9 +8841,9 @@
           1343,
           389
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 107,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 135"
       }
@@ -8895,9 +8900,9 @@
           1563,
           428
         ],
-        "area_sqft": 123,
-        "area_marla": 0.5,
-        "area_label": "~123 sq ft",
+        "area_sqft": 738,
+        "area_marla": 3.3,
+        "area_label": "~3.3 marla",
         "verified": false,
         "display_number": "Plot 136"
       }
@@ -8950,11 +8955,11 @@
           16,
           400
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 127,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -9017,11 +9022,11 @@
           102,
           402
         ],
-        "area_sqft": 91,
-        "area_marla": 0.3,
-        "area_label": "~91 sq ft",
+        "area_sqft": 547,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": true,
-        "display_number": "97"
+        "display_number": "Plot 97"
       }
     },
     {
@@ -9084,9 +9089,9 @@
           1025,
           439
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 105,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 139"
       }
@@ -9147,9 +9152,9 @@
           1841,
           431
         ],
-        "area_sqft": 95,
-        "area_marla": 0.4,
-        "area_label": "~95 sq ft",
+        "area_sqft": 570,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 140"
       }
@@ -9218,9 +9223,9 @@
           569,
           437
         ],
-        "area_sqft": 61,
-        "area_marla": 0.2,
-        "area_label": "~61 sq ft",
+        "area_sqft": 364,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 141"
       }
@@ -9273,9 +9278,9 @@
           480,
           466
         ],
-        "area_sqft": 119,
-        "area_marla": 0.4,
-        "area_label": "~119 sq ft",
+        "area_sqft": 712,
+        "area_marla": 3.2,
+        "area_label": "~3.2 marla",
         "verified": false,
         "display_number": "Plot 142"
       }
@@ -9360,9 +9365,9 @@
           866,
           456
         ],
-        "area_sqft": 45,
-        "area_marla": 0.2,
-        "area_label": "~45 sq ft",
+        "area_sqft": 269,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 143"
       }
@@ -9415,9 +9420,9 @@
           1015,
           441
         ],
-        "area_sqft": 33,
-        "area_marla": 0.1,
-        "area_label": "~33 sq ft",
+        "area_sqft": 200,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 144"
       }
@@ -9490,9 +9495,9 @@
           1339,
           432
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 100,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 145"
       }
@@ -9581,9 +9586,9 @@
           616,
           471
         ],
-        "area_sqft": 65,
-        "area_marla": 0.2,
-        "area_label": "~65 sq ft",
+        "area_sqft": 391,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 146"
       }
@@ -9648,9 +9653,9 @@
           1062,
           470
         ],
-        "area_sqft": 13,
-        "area_marla": 0.0,
-        "area_label": "~13 sq ft",
+        "area_sqft": 77,
+        "area_marla": 0.3,
+        "area_label": "~0.3 marla",
         "verified": false,
         "display_number": "Plot 147"
       }
@@ -9711,9 +9716,9 @@
           1543,
           473
         ],
-        "area_sqft": 135,
-        "area_marla": 0.5,
-        "area_label": "~135 sq ft",
+        "area_sqft": 806,
+        "area_marla": 3.6,
+        "area_label": "~3.6 marla",
         "verified": false,
         "display_number": "Plot 148"
       }
@@ -9786,9 +9791,9 @@
           1638,
           463
         ],
-        "area_sqft": 97,
-        "area_marla": 0.4,
-        "area_label": "~97 sq ft",
+        "area_sqft": 582,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 149"
       }
@@ -9865,9 +9870,9 @@
           1919,
           467
         ],
-        "area_sqft": 67,
-        "area_marla": 0.2,
-        "area_label": "~67 sq ft",
+        "area_sqft": 403,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 150"
       }
@@ -9920,9 +9925,9 @@
           1323,
           431
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 103,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 151"
       }
@@ -9975,11 +9980,11 @@
           15,
           449
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 119,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -10070,9 +10075,9 @@
           1821,
           475
         ],
-        "area_sqft": 63,
-        "area_marla": 0.2,
-        "area_label": "~63 sq ft",
+        "area_sqft": 377,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 153"
       }
@@ -10129,11 +10134,11 @@
           104,
           451
         ],
-        "area_sqft": 108,
-        "area_marla": 0.4,
-        "area_label": "~108 sq ft",
+        "area_sqft": 646,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "98"
+        "display_number": "Plot 98"
       }
     },
     {
@@ -10216,9 +10221,9 @@
           906,
           492
         ],
-        "area_sqft": 52,
-        "area_marla": 0.2,
-        "area_label": "~52 sq ft",
+        "area_sqft": 309,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": false,
         "display_number": "Plot 155"
       }
@@ -10271,9 +10276,9 @@
           1059,
           472
         ],
-        "area_sqft": 36,
-        "area_marla": 0.1,
-        "area_label": "~36 sq ft",
+        "area_sqft": 213,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 156"
       }
@@ -10334,9 +10339,9 @@
           521,
           503
         ],
-        "area_sqft": 108,
-        "area_marla": 0.4,
-        "area_label": "~108 sq ft",
+        "area_sqft": 644,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 157"
       }
@@ -10409,9 +10414,9 @@
           1104,
           521
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 118,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 158"
       }
@@ -10488,9 +10493,9 @@
           649,
           502
         ],
-        "area_sqft": 63,
-        "area_marla": 0.2,
-        "area_label": "~63 sq ft",
+        "area_sqft": 375,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 159"
       }
@@ -10563,9 +10568,9 @@
           1319,
           492
         ],
-        "area_sqft": 31,
-        "area_marla": 0.1,
-        "area_label": "~31 sq ft",
+        "area_sqft": 186,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 160"
       }
@@ -10630,9 +10635,9 @@
           283,
           492
         ],
-        "area_sqft": 38,
-        "area_marla": 0.1,
-        "area_label": "~38 sq ft",
+        "area_sqft": 224,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 161"
       }
@@ -10689,9 +10694,9 @@
           1620,
           507
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 619,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 162"
       }
@@ -10780,9 +10785,9 @@
           951,
           511
         ],
-        "area_sqft": 45,
-        "area_marla": 0.2,
-        "area_label": "~45 sq ft",
+        "area_sqft": 268,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 163"
       }
@@ -10835,9 +10840,9 @@
           1103,
           503
         ],
-        "area_sqft": 36,
-        "area_marla": 0.1,
-        "area_label": "~36 sq ft",
+        "area_sqft": 213,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 164"
       }
@@ -10890,9 +10895,9 @@
           1301,
           474
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 103,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 165"
       }
@@ -10945,9 +10950,9 @@
           1523,
           532
         ],
-        "area_sqft": 156,
-        "area_marla": 0.6,
-        "area_label": "~156 sq ft",
+        "area_sqft": 932,
+        "area_marla": 4.1,
+        "area_label": "~4.1 marla",
         "verified": false,
         "display_number": "Plot 166"
       }
@@ -11032,9 +11037,9 @@
           1902,
           511
         ],
-        "area_sqft": 64,
-        "area_marla": 0.2,
-        "area_label": "~64 sq ft",
+        "area_sqft": 380,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 167"
       }
@@ -11107,9 +11112,9 @@
           1395,
           547
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 108,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 168"
       }
@@ -11166,9 +11171,9 @@
           697,
           529
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 540,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 169"
       }
@@ -11237,9 +11242,9 @@
           563,
           541
         ],
-        "area_sqft": 119,
-        "area_marla": 0.4,
-        "area_label": "~119 sq ft",
+        "area_sqft": 710,
+        "area_marla": 3.2,
+        "area_label": "~3.2 marla",
         "verified": false,
         "display_number": "Plot 170"
       }
@@ -11292,9 +11297,9 @@
           1801,
           521
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 616,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 171"
       }
@@ -11355,9 +11360,9 @@
           1151,
           527
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 108,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 172"
       }
@@ -11410,9 +11415,9 @@
           14,
           498
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 113,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 173"
       }
@@ -11477,9 +11482,9 @@
           102,
           500
         ],
-        "area_sqft": 91,
-        "area_marla": 0.3,
-        "area_label": "~91 sq ft",
+        "area_sqft": 543,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 174"
       }
@@ -11560,9 +11565,9 @@
           1999,
           508
         ],
-        "area_sqft": 24,
-        "area_marla": 0.1,
-        "area_label": "~24 sq ft",
+        "area_sqft": 144,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 175"
       }
@@ -11651,9 +11656,9 @@
           447,
           536
         ],
-        "area_sqft": 39,
-        "area_marla": 0.1,
-        "area_label": "~39 sq ft",
+        "area_sqft": 231,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 176"
       }
@@ -11722,11 +11727,11 @@
           1297,
           535
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 135,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -11781,9 +11786,9 @@
           730,
           557
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 601,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 178"
       }
@@ -11876,9 +11881,9 @@
           992,
           546
         ],
-        "area_sqft": 60,
-        "area_marla": 0.2,
-        "area_label": "~60 sq ft",
+        "area_sqft": 361,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 179"
       }
@@ -11931,9 +11936,9 @@
           1140,
           534
         ],
-        "area_sqft": 27,
-        "area_marla": 0.1,
-        "area_label": "~27 sq ft",
+        "area_sqft": 164,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 180"
       }
@@ -12022,9 +12027,9 @@
           1448,
           559
         ],
-        "area_sqft": 69,
-        "area_marla": 0.3,
-        "area_label": "~69 sq ft",
+        "area_sqft": 414,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 181"
       }
@@ -12093,9 +12098,9 @@
           606,
           571
         ],
-        "area_sqft": 118,
-        "area_marla": 0.4,
-        "area_label": "~118 sq ft",
+        "area_sqft": 705,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": false,
         "display_number": "Plot 182"
       }
@@ -12148,9 +12153,9 @@
           1280,
           517
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 111,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 183"
       }
@@ -12203,9 +12208,9 @@
           1603,
           582
         ],
-        "area_sqft": 168,
-        "area_marla": 0.6,
-        "area_label": "~168 sq ft",
+        "area_sqft": 1002,
+        "area_marla": 4.5,
+        "area_label": "~4.5 marla",
         "verified": false,
         "display_number": "Plot 184"
       }
@@ -12258,9 +12263,9 @@
           1881,
           555
         ],
-        "area_sqft": 102,
-        "area_marla": 0.4,
-        "area_label": "~102 sq ft",
+        "area_sqft": 612,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 185"
       }
@@ -12357,9 +12362,9 @@
           1033,
           565
         ],
-        "area_sqft": 44,
-        "area_marla": 0.2,
-        "area_label": "~44 sq ft",
+        "area_sqft": 261,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 186"
       }
@@ -12424,11 +12429,11 @@
           1245,
           793
         ],
-        "area_sqft": 146,
-        "area_marla": 0.5,
-        "area_label": "~146 sq ft",
+        "area_sqft": 874,
+        "area_marla": 3.9,
+        "area_label": "~3.9 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -12487,9 +12492,9 @@
           778,
           584
         ],
-        "area_sqft": 95,
-        "area_marla": 0.3,
-        "area_label": "~95 sq ft",
+        "area_sqft": 567,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 188"
       }
@@ -12550,9 +12555,9 @@
           1780,
           566
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 553,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 189"
       }
@@ -12629,11 +12634,11 @@
           1999,
           562
         ],
-        "area_sqft": 39,
-        "area_marla": 0.1,
-        "area_label": "~39 sq ft",
+        "area_sqft": 234,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": true,
-        "display_number": "9"
+        "display_number": "Plot 9"
       }
     },
     {
@@ -12684,9 +12689,9 @@
           13,
           547
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 101,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 191"
       }
@@ -12743,11 +12748,11 @@
           102,
           549
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 649,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "100"
+        "display_number": "Plot 100"
       }
     },
     {
@@ -12826,9 +12831,9 @@
           1277,
           577
         ],
-        "area_sqft": 38,
-        "area_marla": 0.1,
-        "area_label": "~38 sq ft",
+        "area_sqft": 226,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 193"
       }
@@ -12881,9 +12886,9 @@
           648,
           602
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 619,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 194"
       }
@@ -12944,9 +12949,9 @@
           1488,
           598
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 535,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 195"
       }
@@ -13031,9 +13036,9 @@
           1368,
           586
         ],
-        "area_sqft": 36,
-        "area_marla": 0.1,
-        "area_label": "~36 sq ft",
+        "area_sqft": 217,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 196"
       }
@@ -13090,11 +13095,11 @@
           1074,
           608
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 598,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": true,
-        "display_number": "8"
+        "display_number": "Plot 8"
       }
     },
     {
@@ -13181,9 +13186,9 @@
           812,
           612
         ],
-        "area_sqft": 70,
-        "area_marla": 0.3,
-        "area_label": "~70 sq ft",
+        "area_sqft": 419,
+        "area_marla": 1.9,
+        "area_label": "~1.9 marla",
         "verified": false,
         "display_number": "Plot 198"
       }
@@ -13240,9 +13245,9 @@
           1260,
           559
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 97,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 199"
       }
@@ -13323,9 +13328,9 @@
           1862,
           598
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 370,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 200"
       }
@@ -13378,9 +13383,9 @@
           1529,
           625
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 594,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 201"
       }
@@ -13437,9 +13442,9 @@
           688,
           625
         ],
-        "area_sqft": 105,
-        "area_marla": 0.4,
-        "area_label": "~105 sq ft",
+        "area_sqft": 625,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 202"
       }
@@ -13500,9 +13505,9 @@
           1761,
           611
         ],
-        "area_sqft": 91,
-        "area_marla": 0.3,
-        "area_label": "~91 sq ft",
+        "area_sqft": 541,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 203"
       }
@@ -13595,11 +13600,11 @@
           1999,
           614
         ],
-        "area_sqft": 58,
-        "area_marla": 0.2,
-        "area_label": "~58 sq ft",
+        "area_sqft": 344,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": true,
-        "display_number": "6"
+        "display_number": "Plot 6"
       }
     },
     {
@@ -13662,9 +13667,9 @@
           1115,
           620
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 540,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 205"
       }
@@ -13741,11 +13746,11 @@
           1335,
           593
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 114,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -13812,9 +13817,9 @@
           1257,
           630
         ],
-        "area_sqft": 30,
-        "area_marla": 0.1,
-        "area_label": "~30 sq ft",
+        "area_sqft": 177,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 207"
       }
@@ -13867,9 +13872,9 @@
           12,
           597
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 94,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 208"
       }
@@ -13950,9 +13955,9 @@
           95,
           598
         ],
-        "area_sqft": 74,
-        "area_marla": 0.3,
-        "area_label": "~74 sq ft",
+        "area_sqft": 440,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 209"
       }
@@ -14013,9 +14018,9 @@
           860,
           639
         ],
-        "area_sqft": 97,
-        "area_marla": 0.4,
-        "area_label": "~97 sq ft",
+        "area_sqft": 579,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 210"
       }
@@ -14108,11 +14113,11 @@
           1904,
           648
         ],
-        "area_sqft": 29,
-        "area_marla": 0.1,
-        "area_label": "~29 sq ft",
+        "area_sqft": 173,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -14175,9 +14180,9 @@
           729,
           658
         ],
-        "area_sqft": 105,
-        "area_marla": 0.4,
-        "area_label": "~105 sq ft",
+        "area_sqft": 625,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 212"
       }
@@ -14230,9 +14235,9 @@
           1240,
           614
         ],
-        "area_sqft": 35,
-        "area_marla": 0.1,
-        "area_label": "~35 sq ft",
+        "area_sqft": 207,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 213"
       }
@@ -14317,9 +14322,9 @@
           1571,
           653
         ],
-        "area_sqft": 69,
-        "area_marla": 0.3,
-        "area_label": "~69 sq ft",
+        "area_sqft": 412,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 214"
       }
@@ -14392,9 +14397,9 @@
           1156,
           657
         ],
-        "area_sqft": 56,
-        "area_marla": 0.2,
-        "area_label": "~56 sq ft",
+        "area_sqft": 332,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 215"
       }
@@ -14487,9 +14492,9 @@
           424,
           676
         ],
-        "area_sqft": 27,
-        "area_marla": 0.1,
-        "area_label": "~27 sq ft",
+        "area_sqft": 163,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 216"
       }
@@ -14562,11 +14567,11 @@
           1838,
           646
         ],
-        "area_sqft": 61,
-        "area_marla": 0.2,
-        "area_label": "~61 sq ft",
+        "area_sqft": 365,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": true,
-        "display_number": "8"
+        "display_number": "Plot 8"
       }
     },
     {
@@ -14661,9 +14666,9 @@
           901,
           661
         ],
-        "area_sqft": 68,
-        "area_marla": 0.2,
-        "area_label": "~68 sq ft",
+        "area_sqft": 404,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 218"
       }
@@ -14752,9 +14757,9 @@
           347,
           643
         ],
-        "area_sqft": 147,
-        "area_marla": 0.5,
-        "area_label": "~147 sq ft",
+        "area_sqft": 879,
+        "area_marla": 3.9,
+        "area_label": "~3.9 marla",
         "verified": false,
         "display_number": "Plot 219"
       }
@@ -14839,9 +14844,9 @@
           1317,
           671
         ],
-        "area_sqft": 91,
-        "area_marla": 0.3,
-        "area_label": "~91 sq ft",
+        "area_sqft": 544,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 220"
       }
@@ -14922,9 +14927,9 @@
           1517,
           702
         ],
-        "area_sqft": 47,
-        "area_marla": 0.2,
-        "area_label": "~47 sq ft",
+        "area_sqft": 282,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 221"
       }
@@ -14981,9 +14986,9 @@
           1741,
           656
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 591,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 222"
       }
@@ -15048,9 +15053,9 @@
           770,
           685
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 615,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 223"
       }
@@ -15111,9 +15116,9 @@
           1999,
           668
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 622,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 224"
       }
@@ -15174,9 +15179,9 @@
           1197,
           675
         ],
-        "area_sqft": 88,
-        "area_marla": 0.3,
-        "area_label": "~88 sq ft",
+        "area_sqft": 524,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 225"
       }
@@ -15253,11 +15258,11 @@
           99,
           647
         ],
-        "area_sqft": 73,
-        "area_marla": 0.3,
-        "area_label": "~73 sq ft",
+        "area_sqft": 437,
+        "area_marla": 1.9,
+        "area_label": "~1.9 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -15324,9 +15329,9 @@
           612,
           674
         ],
-        "area_sqft": 30,
-        "area_marla": 0.1,
-        "area_label": "~30 sq ft",
+        "area_sqft": 177,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 227"
       }
@@ -15399,9 +15404,9 @@
           1359,
           698
         ],
-        "area_sqft": 56,
-        "area_marla": 0.2,
-        "area_label": "~56 sq ft",
+        "area_sqft": 335,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 228"
       }
@@ -15454,9 +15459,9 @@
           1822,
           692
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 635,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 229"
       }
@@ -15509,9 +15514,9 @@
           842,
           719
         ],
-        "area_sqft": 169,
-        "area_marla": 0.6,
-        "area_label": "~169 sq ft",
+        "area_sqft": 1009,
+        "area_marla": 4.5,
+        "area_label": "~4.5 marla",
         "verified": false,
         "display_number": "Plot 230"
       }
@@ -15568,9 +15573,9 @@
           1237,
           713
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 614,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 231"
       }
@@ -15623,9 +15628,9 @@
           1721,
           700
         ],
-        "area_sqft": 98,
-        "area_marla": 0.4,
-        "area_label": "~98 sq ft",
+        "area_sqft": 587,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 232"
       }
@@ -15702,9 +15707,9 @@
           1016,
           676
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 137,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 233"
       }
@@ -15781,9 +15786,9 @@
           1399,
           725
         ],
-        "area_sqft": 58,
-        "area_marla": 0.2,
-        "area_label": "~58 sq ft",
+        "area_sqft": 346,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 234"
       }
@@ -15872,9 +15877,9 @@
           1991,
           712
         ],
-        "area_sqft": 77,
-        "area_marla": 0.3,
-        "area_label": "~77 sq ft",
+        "area_sqft": 459,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 235"
       }
@@ -15955,9 +15960,9 @@
           343,
           698
         ],
-        "area_sqft": 89,
-        "area_marla": 0.3,
-        "area_label": "~89 sq ft",
+        "area_sqft": 529,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 236"
       }
@@ -16030,9 +16035,9 @@
           312,
           685
         ],
-        "area_sqft": 31,
-        "area_marla": 0.1,
-        "area_label": "~31 sq ft",
+        "area_sqft": 185,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 237"
       }
@@ -16117,9 +16122,9 @@
           97,
           739
         ],
-        "area_sqft": 142,
-        "area_marla": 0.5,
-        "area_label": "~142 sq ft",
+        "area_sqft": 851,
+        "area_marla": 3.8,
+        "area_label": "~3.8 marla",
         "verified": false,
         "display_number": "Plot 238"
       }
@@ -16176,9 +16181,9 @@
           1278,
           744
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 596,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 239"
       }
@@ -16251,9 +16256,9 @@
           922,
           868
         ],
-        "area_sqft": 372,
-        "area_marla": 1.4,
-        "area_label": "~1.4 marla",
+        "area_sqft": 2222,
+        "area_marla": 9.9,
+        "area_label": "~9.9 marla",
         "verified": false,
         "display_number": "Plot 240"
       }
@@ -16342,9 +16347,9 @@
           707,
           721
         ],
-        "area_sqft": 27,
-        "area_marla": 0.1,
-        "area_label": "~27 sq ft",
+        "area_sqft": 162,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 241"
       }
@@ -16417,9 +16422,9 @@
           1799,
           736
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 369,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 242"
       }
@@ -16512,9 +16517,9 @@
           517,
           746
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 596,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 243"
       }
@@ -16583,9 +16588,9 @@
           1701,
           755
         ],
-        "area_sqft": 116,
-        "area_marla": 0.4,
-        "area_label": "~116 sq ft",
+        "area_sqft": 692,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": false,
         "display_number": "Plot 244"
       }
@@ -16662,9 +16667,9 @@
           1450,
           753
         ],
-        "area_sqft": 65,
-        "area_marla": 0.2,
-        "area_label": "~65 sq ft",
+        "area_sqft": 391,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 245"
       }
@@ -16725,9 +16730,9 @@
           1319,
           772
         ],
-        "area_sqft": 92,
-        "area_marla": 0.3,
-        "area_label": "~92 sq ft",
+        "area_sqft": 550,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 246"
       }
@@ -16788,9 +16793,9 @@
           1959,
           750
         ],
-        "area_sqft": 89,
-        "area_marla": 0.3,
-        "area_label": "~89 sq ft",
+        "area_sqft": 530,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 247"
       }
@@ -16867,9 +16872,9 @@
           1033,
           742
         ],
-        "area_sqft": 44,
-        "area_marla": 0.2,
-        "area_label": "~44 sq ft",
+        "area_sqft": 262,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 248"
       }
@@ -16946,9 +16951,9 @@
           117,
           765
         ],
-        "area_sqft": 71,
-        "area_marla": 0.3,
-        "area_label": "~71 sq ft",
+        "area_sqft": 422,
+        "area_marla": 1.9,
+        "area_label": "~1.9 marla",
         "verified": false,
         "display_number": "Plot 249"
       }
@@ -17025,9 +17030,9 @@
           1002,
           779
         ],
-        "area_sqft": 60,
-        "area_marla": 0.2,
-        "area_label": "~60 sq ft",
+        "area_sqft": 358,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 250"
       }
@@ -17128,9 +17133,9 @@
           1100,
           775
         ],
-        "area_sqft": 49,
-        "area_marla": 0.2,
-        "area_label": "~49 sq ft",
+        "area_sqft": 293,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 251"
       }
@@ -17195,9 +17200,9 @@
           1360,
           788
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 536,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 252"
       }
@@ -17274,9 +17279,9 @@
           1475,
           781
         ],
-        "area_sqft": 54,
-        "area_marla": 0.2,
-        "area_label": "~54 sq ft",
+        "area_sqft": 325,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": false,
         "display_number": "Plot 253"
       }
@@ -17353,9 +17358,9 @@
           1782,
           809
         ],
-        "area_sqft": 130,
-        "area_marla": 0.5,
-        "area_label": "~130 sq ft",
+        "area_sqft": 774,
+        "area_marla": 3.4,
+        "area_label": "~3.4 marla",
         "verified": false,
         "display_number": "Plot 254"
       }
@@ -17428,9 +17433,9 @@
           1839,
           836
         ],
-        "area_sqft": 33,
-        "area_marla": 0.1,
-        "area_label": "~33 sq ft",
+        "area_sqft": 196,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 255"
       }
@@ -17523,9 +17528,9 @@
           963,
           814
         ],
-        "area_sqft": 74,
-        "area_marla": 0.3,
-        "area_label": "~74 sq ft",
+        "area_sqft": 443,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 256"
       }
@@ -17578,9 +17583,9 @@
           1973,
           810
         ],
-        "area_sqft": 31,
-        "area_marla": 0.1,
-        "area_label": "~31 sq ft",
+        "area_sqft": 183,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 257"
       }
@@ -17677,11 +17682,11 @@
           1935,
           794
         ],
-        "area_sqft": 53,
-        "area_marla": 0.2,
-        "area_label": "~53 sq ft",
+        "area_sqft": 318,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -17764,11 +17769,11 @@
           1743,
           858
         ],
-        "area_sqft": 54,
-        "area_marla": 0.2,
-        "area_label": "~54 sq ft",
+        "area_sqft": 325,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": true,
-        "display_number": "5"
+        "display_number": "Plot 5"
       }
     },
     {
@@ -17839,9 +17844,9 @@
           1438,
           840
         ],
-        "area_sqft": 177,
-        "area_marla": 0.6,
-        "area_label": "~177 sq ft",
+        "area_sqft": 1055,
+        "area_marla": 4.7,
+        "area_label": "~4.7 marla",
         "verified": false,
         "display_number": "Plot 260"
       }
@@ -17926,11 +17931,11 @@
           212,
           863
         ],
-        "area_sqft": 76,
-        "area_marla": 0.3,
-        "area_label": "~76 sq ft",
+        "area_sqft": 452,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -17989,11 +17994,11 @@
           1075,
           815
         ],
-        "area_sqft": 96,
-        "area_marla": 0.4,
-        "area_label": "~96 sq ft",
+        "area_sqft": 572,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -18056,9 +18061,9 @@
           844,
           788
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 101,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 263"
       }
@@ -18147,9 +18152,9 @@
           922,
           847
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 370,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 264"
       }
@@ -18230,11 +18235,11 @@
           505,
           809
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 191,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": true,
-        "display_number": "12"
+        "display_number": "Plot 12"
       }
     },
     {
@@ -18301,9 +18306,9 @@
           1282,
           837
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 112,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 266"
       }
@@ -18380,9 +18385,9 @@
           1999,
           855
         ],
-        "area_sqft": 78,
-        "area_marla": 0.3,
-        "area_label": "~78 sq ft",
+        "area_sqft": 467,
+        "area_marla": 2.1,
+        "area_label": "~2.1 marla",
         "verified": false,
         "display_number": "Plot 267"
       }
@@ -18451,9 +18456,9 @@
           1028,
           856
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 553,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 268"
       }
@@ -18546,9 +18551,9 @@
           1915,
           837
         ],
-        "area_sqft": 51,
-        "area_marla": 0.2,
-        "area_label": "~51 sq ft",
+        "area_sqft": 304,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 269"
       }
@@ -18625,9 +18630,9 @@
           1639,
           854
         ],
-        "area_sqft": 36,
-        "area_marla": 0.1,
-        "area_label": "~36 sq ft",
+        "area_sqft": 215,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 270"
       }
@@ -18688,9 +18693,9 @@
           1531,
           943
         ],
-        "area_sqft": 44,
-        "area_marla": 0.2,
-        "area_label": "~44 sq ft",
+        "area_sqft": 260,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 271"
       }
@@ -18775,9 +18780,9 @@
           41,
           871
         ],
-        "area_sqft": 49,
-        "area_marla": 0.2,
-        "area_label": "~49 sq ft",
+        "area_sqft": 291,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 272"
       }
@@ -18850,9 +18855,9 @@
           360,
           833
         ],
-        "area_sqft": 31,
-        "area_marla": 0.1,
-        "area_label": "~31 sq ft",
+        "area_sqft": 187,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 273"
       }
@@ -18913,9 +18918,9 @@
           770,
           840
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 134,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 274"
       }
@@ -19000,9 +19005,9 @@
           881,
           877
         ],
-        "area_sqft": 65,
-        "area_marla": 0.2,
-        "area_label": "~65 sq ft",
+        "area_sqft": 387,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 275"
       }
@@ -19067,9 +19072,9 @@
           998,
           882
         ],
-        "area_sqft": 88,
-        "area_marla": 0.3,
-        "area_label": "~88 sq ft",
+        "area_sqft": 526,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 276"
       }
@@ -19138,9 +19143,9 @@
           1231,
           867
         ],
-        "area_sqft": 35,
-        "area_marla": 0.1,
-        "area_label": "~35 sq ft",
+        "area_sqft": 207,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 277"
       }
@@ -19237,9 +19242,9 @@
           1894,
           889
         ],
-        "area_sqft": 69,
-        "area_marla": 0.3,
-        "area_label": "~69 sq ft",
+        "area_sqft": 411,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 278"
       }
@@ -19312,9 +19317,9 @@
           1969,
           878
         ],
-        "area_sqft": 75,
-        "area_marla": 0.3,
-        "area_label": "~75 sq ft",
+        "area_sqft": 450,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 279"
       }
@@ -19387,9 +19392,9 @@
           1209,
           905
         ],
-        "area_sqft": 65,
-        "area_marla": 0.2,
-        "area_label": "~65 sq ft",
+        "area_sqft": 386,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 280"
       }
@@ -19466,11 +19471,11 @@
           1608,
           893
         ],
-        "area_sqft": 60,
-        "area_marla": 0.2,
-        "area_label": "~60 sq ft",
+        "area_sqft": 360,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": true,
-        "display_number": "79"
+        "display_number": "Plot 79"
       }
     },
     {
@@ -19533,9 +19538,9 @@
           89,
           897
         ],
-        "area_sqft": 85,
-        "area_marla": 0.3,
-        "area_label": "~85 sq ft",
+        "area_sqft": 510,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 282"
       }
@@ -19596,11 +19601,11 @@
           837,
           906
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 596,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -19679,11 +19684,11 @@
           1673,
           911
         ],
-        "area_sqft": 59,
-        "area_marla": 0.2,
-        "area_label": "~59 sq ft",
+        "area_sqft": 350,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": true,
-        "display_number": "8"
+        "display_number": "Plot 8"
       }
     },
     {
@@ -19746,9 +19751,9 @@
           718,
           899
         ],
-        "area_sqft": 41,
-        "area_marla": 0.2,
-        "area_label": "~41 sq ft",
+        "area_sqft": 247,
+        "area_marla": 1.1,
+        "area_label": "~1.1 marla",
         "verified": false,
         "display_number": "Plot 285"
       }
@@ -19817,9 +19822,9 @@
           949,
           919
         ],
-        "area_sqft": 91,
-        "area_marla": 0.3,
-        "area_label": "~91 sq ft",
+        "area_sqft": 542,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 286"
       }
@@ -19880,9 +19885,9 @@
           125,
           924
         ],
-        "area_sqft": 86,
-        "area_marla": 0.3,
-        "area_label": "~86 sq ft",
+        "area_sqft": 513,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 287"
       }
@@ -19975,9 +19980,9 @@
           1304,
           910
         ],
-        "area_sqft": 45,
-        "area_marla": 0.2,
-        "area_label": "~45 sq ft",
+        "area_sqft": 268,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 288"
       }
@@ -20062,9 +20067,9 @@
           1344,
           922
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 96,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 289"
       }
@@ -20169,9 +20174,9 @@
           1860,
           937
         ],
-        "area_sqft": 61,
-        "area_marla": 0.2,
-        "area_label": "~61 sq ft",
+        "area_sqft": 367,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 290"
       }
@@ -20224,11 +20229,11 @@
           1571,
           937
         ],
-        "area_sqft": 107,
-        "area_marla": 0.4,
-        "area_label": "~107 sq ft",
+        "area_sqft": 639,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -20303,11 +20308,11 @@
           1999,
           1366
         ],
-        "area_sqft": 1870,
-        "area_marla": 6.9,
-        "area_label": "~6.9 marla",
+        "area_sqft": 11175,
+        "area_marla": 49.7,
+        "area_label": "~49.7 marla",
         "verified": true,
-        "display_number": "74"
+        "display_number": "Plot 74"
       }
     },
     {
@@ -20382,9 +20387,9 @@
           791,
           932
         ],
-        "area_sqft": 56,
-        "area_marla": 0.2,
-        "area_label": "~56 sq ft",
+        "area_sqft": 334,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 293"
       }
@@ -20445,9 +20450,9 @@
           1173,
           942
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 558,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 294"
       }
@@ -20532,9 +20537,9 @@
           1719,
           940
         ],
-        "area_sqft": 48,
-        "area_marla": 0.2,
-        "area_label": "~48 sq ft",
+        "area_sqft": 288,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 295"
       }
@@ -20599,9 +20604,9 @@
           911,
           944
         ],
-        "area_sqft": 88,
-        "area_marla": 0.3,
-        "area_label": "~88 sq ft",
+        "area_sqft": 523,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 296"
       }
@@ -20674,9 +20679,9 @@
           173,
           951
         ],
-        "area_sqft": 89,
-        "area_marla": 0.3,
-        "area_label": "~89 sq ft",
+        "area_sqft": 532,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 297"
       }
@@ -20761,9 +20766,9 @@
           1278,
           949
         ],
-        "area_sqft": 75,
-        "area_marla": 0.3,
-        "area_label": "~75 sq ft",
+        "area_sqft": 451,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 298"
       }
@@ -20828,9 +20833,9 @@
           745,
           956
         ],
-        "area_sqft": 97,
-        "area_marla": 0.4,
-        "area_label": "~97 sq ft",
+        "area_sqft": 578,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 299"
       }
@@ -20887,9 +20892,9 @@
           1932,
           911
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 126,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 300"
       }
@@ -20970,9 +20975,9 @@
           48,
           973
         ],
-        "area_sqft": 57,
-        "area_marla": 0.2,
-        "area_label": "~57 sq ft",
+        "area_sqft": 341,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 301"
       }
@@ -21025,11 +21030,11 @@
           697,
           977
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 632,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -21092,9 +21097,9 @@
           208,
           979
         ],
-        "area_sqft": 92,
-        "area_marla": 0.3,
-        "area_label": "~92 sq ft",
+        "area_sqft": 548,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 303"
       }
@@ -21171,9 +21176,9 @@
           1529,
           974
         ],
-        "area_sqft": 54,
-        "area_marla": 0.2,
-        "area_label": "~54 sq ft",
+        "area_sqft": 322,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": false,
         "display_number": "Plot 304"
       }
@@ -21246,9 +21251,9 @@
           1753,
           969
         ],
-        "area_sqft": 38,
-        "area_marla": 0.1,
-        "area_label": "~38 sq ft",
+        "area_sqft": 226,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 305"
       }
@@ -21321,9 +21326,9 @@
           595,
           944
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 189,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 306"
       }
@@ -21392,9 +21397,9 @@
           864,
           978
         ],
-        "area_sqft": 94,
-        "area_marla": 0.3,
-        "area_label": "~94 sq ft",
+        "area_sqft": 559,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 307"
       }
@@ -21467,9 +21472,9 @@
           1135,
           977
         ],
-        "area_sqft": 59,
-        "area_marla": 0.2,
-        "area_label": "~59 sq ft",
+        "area_sqft": 352,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 308"
       }
@@ -21534,11 +21539,11 @@
           1234,
           993
         ],
-        "area_sqft": 96,
-        "area_marla": 0.4,
-        "area_label": "~96 sq ft",
+        "area_sqft": 571,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": true,
-        "display_number": "3"
+        "display_number": "Plot 3"
       }
     },
     {
@@ -21597,9 +21602,9 @@
           89,
           988
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 538,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 310"
       }
@@ -21664,9 +21669,9 @@
           653,
           999
         ],
-        "area_sqft": 88,
-        "area_marla": 0.3,
-        "area_label": "~88 sq ft",
+        "area_sqft": 527,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 311"
       }
@@ -21727,9 +21732,9 @@
           824,
           1012
         ],
-        "area_sqft": 95,
-        "area_marla": 0.4,
-        "area_label": "~95 sq ft",
+        "area_sqft": 570,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 312"
       }
@@ -21802,9 +21807,9 @@
           1500,
           1013
         ],
-        "area_sqft": 149,
-        "area_marla": 0.5,
-        "area_label": "~149 sq ft",
+        "area_sqft": 893,
+        "area_marla": 4.0,
+        "area_label": "~4.0 marla",
         "verified": false,
         "display_number": "Plot 313"
       }
@@ -21861,9 +21866,9 @@
           1910,
           958
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 128,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 314"
       }
@@ -21948,9 +21953,9 @@
           1800,
           998
         ],
-        "area_sqft": 39,
-        "area_marla": 0.1,
-        "area_label": "~39 sq ft",
+        "area_sqft": 236,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": false,
         "display_number": "Plot 315"
       }
@@ -22043,9 +22048,9 @@
           332,
           1002
         ],
-        "area_sqft": 26,
-        "area_marla": 0.1,
-        "area_label": "~26 sq ft",
+        "area_sqft": 153,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 316"
       }
@@ -22102,9 +22107,9 @@
           609,
           1022
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 601,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 317"
       }
@@ -22185,9 +22190,9 @@
           255,
           1006
         ],
-        "area_sqft": 70,
-        "area_marla": 0.3,
-        "area_label": "~70 sq ft",
+        "area_sqft": 420,
+        "area_marla": 1.9,
+        "area_label": "~1.9 marla",
         "verified": false,
         "display_number": "Plot 318"
       }
@@ -22252,9 +22257,9 @@
           1096,
           1010
         ],
-        "area_sqft": 92,
-        "area_marla": 0.3,
-        "area_label": "~92 sq ft",
+        "area_sqft": 551,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 319"
       }
@@ -22315,9 +22320,9 @@
           131,
           1027
         ],
-        "area_sqft": 94,
-        "area_marla": 0.3,
-        "area_label": "~94 sq ft",
+        "area_sqft": 561,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 320"
       }
@@ -22378,9 +22383,9 @@
           503,
           980
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 131,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 321"
       }
@@ -22461,9 +22466,9 @@
           1205,
           1018
         ],
-        "area_sqft": 65,
-        "area_marla": 0.2,
-        "area_label": "~65 sq ft",
+        "area_sqft": 391,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 322"
       }
@@ -22524,9 +22529,9 @@
           1999,
           1004
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 92,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 323"
       }
@@ -22583,9 +22588,9 @@
           782,
           1029
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 621,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 324"
       }
@@ -22650,9 +22655,9 @@
           1291,
           998
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 136,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 325"
       }
@@ -22737,11 +22742,11 @@
           1835,
           1034
         ],
-        "area_sqft": 64,
-        "area_marla": 0.2,
-        "area_label": "~64 sq ft",
+        "area_sqft": 383,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -22808,9 +22813,9 @@
           307,
           1031
         ],
-        "area_sqft": 107,
-        "area_marla": 0.4,
-        "area_label": "~107 sq ft",
+        "area_sqft": 642,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 327"
       }
@@ -22895,9 +22900,9 @@
           1055,
           1042
         ],
-        "area_sqft": 71,
-        "area_marla": 0.3,
-        "area_label": "~71 sq ft",
+        "area_sqft": 422,
+        "area_marla": 1.9,
+        "area_label": "~1.9 marla",
         "verified": false,
         "display_number": "Plot 328"
       }
@@ -22958,9 +22963,9 @@
           172,
           1041
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 555,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 329"
       }
@@ -23033,9 +23038,9 @@
           565,
           1046
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 369,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 330"
       }
@@ -23092,9 +23097,9 @@
           732,
           1040
         ],
-        "area_sqft": 85,
-        "area_marla": 0.3,
-        "area_label": "~85 sq ft",
+        "area_sqft": 510,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 331"
       }
@@ -23147,9 +23152,9 @@
           1890,
           1006
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 136,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 332"
       }
@@ -23214,9 +23219,9 @@
           1156,
           1063
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 537,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 333"
       }
@@ -23281,9 +23286,9 @@
           682,
           1070
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 539,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 334"
       }
@@ -23344,9 +23349,9 @@
           242,
           1089
         ],
-        "area_sqft": 156,
-        "area_marla": 0.6,
-        "area_label": "~156 sq ft",
+        "area_sqft": 932,
+        "area_marla": 4.1,
+        "area_label": "~4.1 marla",
         "verified": false,
         "display_number": "Plot 335"
       }
@@ -23411,11 +23416,11 @@
           419,
           1183
         ],
-        "area_sqft": 39,
-        "area_marla": 0.1,
-        "area_label": "~39 sq ft",
+        "area_sqft": 233,
+        "area_marla": 1.0,
+        "area_label": "~1.0 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -23478,9 +23483,9 @@
           523,
           1072
         ],
-        "area_sqft": 87,
-        "area_marla": 0.3,
-        "area_label": "~87 sq ft",
+        "area_sqft": 522,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 337"
       }
@@ -23553,9 +23558,9 @@
           1013,
           1072
         ],
-        "area_sqft": 61,
-        "area_marla": 0.2,
-        "area_label": "~61 sq ft",
+        "area_sqft": 364,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 338"
       }
@@ -23612,9 +23617,9 @@
           84,
           1046
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 94,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 339"
       }
@@ -23675,11 +23680,11 @@
           1123,
           1085
         ],
-        "area_sqft": 94,
-        "area_marla": 0.3,
-        "area_label": "~94 sq ft",
+        "area_sqft": 560,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -23746,9 +23751,9 @@
           1675,
           1067
         ],
-        "area_sqft": 13,
-        "area_marla": 0.0,
-        "area_label": "~13 sq ft",
+        "area_sqft": 80,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 341"
       }
@@ -23805,9 +23810,9 @@
           645,
           1086
         ],
-        "area_sqft": 89,
-        "area_marla": 0.3,
-        "area_label": "~89 sq ft",
+        "area_sqft": 532,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 342"
       }
@@ -23868,9 +23873,9 @@
           970,
           1100
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 594,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 343"
       }
@@ -23951,9 +23956,9 @@
           481,
           1099
         ],
-        "area_sqft": 60,
-        "area_marla": 0.2,
-        "area_label": "~60 sq ft",
+        "area_sqft": 361,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 344"
       }
@@ -24006,9 +24011,9 @@
           1869,
           1060
         ],
-        "area_sqft": 29,
-        "area_marla": 0.1,
-        "area_label": "~29 sq ft",
+        "area_sqft": 172,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 345"
       }
@@ -24061,9 +24066,9 @@
           1657,
           1070
         ],
-        "area_sqft": 25,
-        "area_marla": 0.1,
-        "area_label": "~25 sq ft",
+        "area_sqft": 152,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 346"
       }
@@ -24136,9 +24141,9 @@
           1202,
           1065
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 92,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 347"
       }
@@ -24199,9 +24204,9 @@
           603,
           1119
         ],
-        "area_sqft": 98,
-        "area_marla": 0.4,
-        "area_label": "~98 sq ft",
+        "area_sqft": 584,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 348"
       }
@@ -24270,9 +24275,9 @@
           1715,
           1100
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 105,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 349"
       }
@@ -24337,9 +24342,9 @@
           1076,
           1124
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 556,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 350"
       }
@@ -24416,9 +24421,9 @@
           1379,
           1142
         ],
-        "area_sqft": 186,
-        "area_marla": 0.7,
-        "area_label": "~186 sq ft",
+        "area_sqft": 1112,
+        "area_marla": 4.9,
+        "area_label": "~4.9 marla",
         "verified": false,
         "display_number": "Plot 351"
       }
@@ -24483,9 +24488,9 @@
           926,
           1127
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 553,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 352"
       }
@@ -24558,9 +24563,9 @@
           439,
           1126
         ],
-        "area_sqft": 48,
-        "area_marla": 0.2,
-        "area_label": "~48 sq ft",
+        "area_sqft": 285,
+        "area_marla": 1.3,
+        "area_label": "~1.3 marla",
         "verified": false,
         "display_number": "Plot 353"
       }
@@ -24617,9 +24622,9 @@
           1697,
           1099
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 117,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 354"
       }
@@ -24688,9 +24693,9 @@
           1984,
           1128
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 127,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 355"
       }
@@ -24747,9 +24752,9 @@
           557,
           1152
         ],
-        "area_sqft": 94,
-        "area_marla": 0.3,
-        "area_label": "~94 sq ft",
+        "area_sqft": 564,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 356"
       }
@@ -24818,9 +24823,9 @@
           1758,
           1128
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 108,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 357"
       }
@@ -24881,9 +24886,9 @@
           880,
           1152
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 618,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 358"
       }
@@ -24944,9 +24949,9 @@
           1040,
           1157
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 592,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 359"
       }
@@ -25019,9 +25024,9 @@
           1479,
           1125
         ],
-        "area_sqft": 28,
-        "area_marla": 0.1,
-        "area_label": "~28 sq ft",
+        "area_sqft": 165,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 360"
       }
@@ -25074,9 +25079,9 @@
           1967,
           1120
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 98,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 361"
       }
@@ -25133,9 +25138,9 @@
           399,
           1155
         ],
-        "area_sqft": 84,
-        "area_marla": 0.3,
-        "area_label": "~84 sq ft",
+        "area_sqft": 499,
+        "area_marla": 2.2,
+        "area_label": "~2.2 marla",
         "verified": false,
         "display_number": "Plot 362"
       }
@@ -25188,9 +25193,9 @@
           1740,
           1127
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 117,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 363"
       }
@@ -25251,9 +25256,9 @@
           834,
           1177
         ],
-        "area_sqft": 120,
-        "area_marla": 0.4,
-        "area_label": "~120 sq ft",
+        "area_sqft": 714,
+        "area_marla": 3.2,
+        "area_label": "~3.2 marla",
         "verified": false,
         "display_number": "Plot 364"
       }
@@ -25314,9 +25319,9 @@
           1309,
           1177
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 651,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 365"
       }
@@ -25381,9 +25386,9 @@
           65,
           1163
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 536,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 366"
       }
@@ -25448,11 +25453,11 @@
           508,
           1175
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 553,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -25507,9 +25512,9 @@
           1128,
           1138
         ],
-        "area_sqft": 24,
-        "area_marla": 0.1,
-        "area_label": "~24 sq ft",
+        "area_sqft": 146,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 368"
       }
@@ -25602,9 +25607,9 @@
           1453,
           1167
         ],
-        "area_sqft": 97,
-        "area_marla": 0.4,
-        "area_label": "~97 sq ft",
+        "area_sqft": 579,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 369"
       }
@@ -25677,9 +25682,9 @@
           1799,
           1158
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 89,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 370"
       }
@@ -25744,9 +25749,9 @@
           991,
           1181
         ],
-        "area_sqft": 98,
-        "area_marla": 0.4,
-        "area_label": "~98 sq ft",
+        "area_sqft": 583,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 371"
       }
@@ -25811,9 +25816,9 @@
           359,
           1185
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 554,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 372"
       }
@@ -25874,11 +25879,11 @@
           1999,
           1148
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 105,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -25957,9 +25962,9 @@
           122,
           1190
         ],
-        "area_sqft": 108,
-        "area_marla": 0.4,
-        "area_label": "~108 sq ft",
+        "area_sqft": 642,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 374"
       }
@@ -26012,9 +26017,9 @@
           1624,
           1147
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 113,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 375"
       }
@@ -26067,9 +26072,9 @@
           1781,
           1156
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 117,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 376"
       }
@@ -26134,9 +26139,9 @@
           781,
           1198
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 597,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 377"
       }
@@ -26197,9 +26202,9 @@
           475,
           1207
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 594,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 378"
       }
@@ -26280,9 +26285,9 @@
           953,
           1195
         ],
-        "area_sqft": 67,
-        "area_marla": 0.2,
-        "area_label": "~67 sq ft",
+        "area_sqft": 399,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 379"
       }
@@ -26343,11 +26348,11 @@
           1399,
           1215
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 636,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -26414,9 +26419,9 @@
           1840,
           1185
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 99,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 381"
       }
@@ -26477,9 +26482,9 @@
           1269,
           1210
         ],
-        "area_sqft": 108,
-        "area_marla": 0.4,
-        "area_label": "~108 sq ft",
+        "area_sqft": 645,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 382"
       }
@@ -26540,9 +26545,9 @@
           736,
           1221
         ],
-        "area_sqft": 99,
-        "area_marla": 0.4,
-        "area_label": "~99 sq ft",
+        "area_sqft": 589,
+        "area_marla": 2.6,
+        "area_label": "~2.6 marla",
         "verified": false,
         "display_number": "Plot 383"
       }
@@ -26603,9 +26608,9 @@
           320,
           1216
         ],
-        "area_sqft": 95,
-        "area_marla": 0.4,
-        "area_label": "~95 sq ft",
+        "area_sqft": 570,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 384"
       }
@@ -26658,9 +26663,9 @@
           1822,
           1183
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 107,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 385"
       }
@@ -26717,9 +26722,9 @@
           911,
           1229
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 635,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 386"
       }
@@ -26800,9 +26805,9 @@
           426,
           1230
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 373,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 387"
       }
@@ -26859,11 +26864,11 @@
           1229,
           1242
         ],
-        "area_sqft": 117,
-        "area_marla": 0.4,
-        "area_label": "~117 sq ft",
+        "area_sqft": 702,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": true,
-        "display_number": "4"
+        "display_number": "Plot 4"
       }
     },
     {
@@ -26942,9 +26947,9 @@
           1881,
           1224
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 125,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 389"
       }
@@ -27005,9 +27010,9 @@
           1373,
           1239
         ],
-        "area_sqft": 118,
-        "area_marla": 0.4,
-        "area_label": "~118 sq ft",
+        "area_sqft": 706,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": false,
         "display_number": "Plot 390"
       }
@@ -27080,9 +27085,9 @@
           1038,
           1204
         ],
-        "area_sqft": 28,
-        "area_marla": 0.1,
-        "area_label": "~28 sq ft",
+        "area_sqft": 170,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 391"
       }
@@ -27151,9 +27156,9 @@
           59,
           1255
         ],
-        "area_sqft": 74,
-        "area_marla": 0.3,
-        "area_label": "~74 sq ft",
+        "area_sqft": 440,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 392"
       }
@@ -27218,9 +27223,9 @@
           693,
           1245
         ],
-        "area_sqft": 88,
-        "area_marla": 0.3,
-        "area_label": "~88 sq ft",
+        "area_sqft": 524,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 393"
       }
@@ -27285,11 +27290,11 @@
           863,
           1245
         ],
-        "area_sqft": 92,
-        "area_marla": 0.3,
-        "area_label": "~92 sq ft",
+        "area_sqft": 549,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": true,
-        "display_number": "5"
+        "display_number": "Plot 5"
       }
     },
     {
@@ -27340,9 +27345,9 @@
           1864,
           1212
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 117,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 395"
       }
@@ -27407,9 +27412,9 @@
           282,
           1249
         ],
-        "area_sqft": 87,
-        "area_marla": 0.3,
-        "area_label": "~87 sq ft",
+        "area_sqft": 519,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 396"
       }
@@ -27470,9 +27475,9 @@
           1649,
           1236
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 104,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 397"
       }
@@ -27529,9 +27534,9 @@
           397,
           1253
         ],
-        "area_sqft": 89,
-        "area_marla": 0.3,
-        "area_label": "~89 sq ft",
+        "area_sqft": 532,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 398"
       }
@@ -27608,9 +27613,9 @@
           167,
           1234
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 118,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 399"
       }
@@ -27667,11 +27672,11 @@
           818,
           1271
         ],
-        "area_sqft": 107,
-        "area_marla": 0.4,
-        "area_label": "~107 sq ft",
+        "area_sqft": 641,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": true,
-        "display_number": "3"
+        "display_number": "Plot 3"
       }
     },
     {
@@ -27754,9 +27759,9 @@
           1588,
           1264
         ],
-        "area_sqft": 56,
-        "area_marla": 0.2,
-        "area_label": "~56 sq ft",
+        "area_sqft": 337,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 401"
       }
@@ -27817,9 +27822,9 @@
           650,
           1270
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 553,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 402"
       }
@@ -27880,9 +27885,9 @@
           1188,
           1274
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 650,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 403"
       }
@@ -27947,9 +27952,9 @@
           1321,
           1284
         ],
-        "area_sqft": 115,
-        "area_marla": 0.4,
-        "area_label": "~115 sq ft",
+        "area_sqft": 685,
+        "area_marla": 3.0,
+        "area_label": "~3.0 marla",
         "verified": false,
         "display_number": "Plot 404"
       }
@@ -28014,9 +28019,9 @@
           245,
           1281
         ],
-        "area_sqft": 87,
-        "area_marla": 0.3,
-        "area_label": "~87 sq ft",
+        "area_sqft": 521,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 405"
       }
@@ -28081,9 +28086,9 @@
           1905,
           1242
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 121,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 406"
       }
@@ -28152,9 +28157,9 @@
           1145,
           1303
         ],
-        "area_sqft": 112,
-        "area_marla": 0.4,
-        "area_label": "~112 sq ft",
+        "area_sqft": 669,
+        "area_marla": 3.0,
+        "area_label": "~3.0 marla",
         "verified": false,
         "display_number": "Plot 407"
       }
@@ -28219,9 +28224,9 @@
           608,
           1297
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 539,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 408"
       }
@@ -28298,9 +28303,9 @@
           347,
           1297
         ],
-        "area_sqft": 67,
-        "area_marla": 0.2,
-        "area_label": "~67 sq ft",
+        "area_sqft": 399,
+        "area_marla": 1.8,
+        "area_label": "~1.8 marla",
         "verified": false,
         "display_number": "Plot 409"
       }
@@ -28361,9 +28366,9 @@
           771,
           1302
         ],
-        "area_sqft": 104,
-        "area_marla": 0.4,
-        "area_label": "~104 sq ft",
+        "area_sqft": 620,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 410"
       }
@@ -28424,9 +28429,9 @@
           932,
           1250
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 95,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 411"
       }
@@ -28495,9 +28500,9 @@
           1550,
           1298
         ],
-        "area_sqft": 101,
-        "area_marla": 0.4,
-        "area_label": "~101 sq ft",
+        "area_sqft": 604,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 412"
       }
@@ -28558,9 +28563,9 @@
           1287,
           1310
         ],
-        "area_sqft": 118,
-        "area_marla": 0.4,
-        "area_label": "~118 sq ft",
+        "area_sqft": 703,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": false,
         "display_number": "Plot 413"
       }
@@ -28617,9 +28622,9 @@
           1784,
           1259
         ],
-        "area_sqft": 17,
-        "area_marla": 0.1,
-        "area_label": "~17 sq ft",
+        "area_sqft": 101,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 414"
       }
@@ -28672,9 +28677,9 @@
           1947,
           1270
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 113,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 415"
       }
@@ -28735,9 +28740,9 @@
           721,
           1319
         ],
-        "area_sqft": 96,
-        "area_marla": 0.4,
-        "area_label": "~96 sq ft",
+        "area_sqft": 571,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": false,
         "display_number": "Plot 416"
       }
@@ -28790,9 +28795,9 @@
           1102,
           1330
         ],
-        "area_sqft": 114,
-        "area_marla": 0.4,
-        "area_label": "~114 sq ft",
+        "area_sqft": 681,
+        "area_marla": 3.0,
+        "area_label": "~3.0 marla",
         "verified": false,
         "display_number": "Plot 417"
       }
@@ -28853,9 +28858,9 @@
           1516,
           1332
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 633,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 418"
       }
@@ -28908,9 +28913,9 @@
           1370,
           1286
         ],
-        "area_sqft": 15,
-        "area_marla": 0.1,
-        "area_label": "~15 sq ft",
+        "area_sqft": 88,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 419"
       }
@@ -28971,9 +28976,9 @@
           209,
           1316
         ],
-        "area_sqft": 89,
-        "area_marla": 0.3,
-        "area_label": "~89 sq ft",
+        "area_sqft": 533,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 420"
       }
@@ -29054,9 +29059,9 @@
           1656,
           1323
         ],
-        "area_sqft": 131,
-        "area_marla": 0.5,
-        "area_label": "~131 sq ft",
+        "area_sqft": 780,
+        "area_marla": 3.5,
+        "area_label": "~3.5 marla",
         "verified": false,
         "display_number": "Plot 421"
       }
@@ -29141,9 +29146,9 @@
           318,
           1318
         ],
-        "area_sqft": 63,
-        "area_marla": 0.2,
-        "area_label": "~63 sq ft",
+        "area_sqft": 379,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 422"
       }
@@ -29208,9 +29213,9 @@
           567,
           1324
         ],
-        "area_sqft": 86,
-        "area_marla": 0.3,
-        "area_label": "~86 sq ft",
+        "area_sqft": 517,
+        "area_marla": 2.3,
+        "area_label": "~2.3 marla",
         "verified": false,
         "display_number": "Plot 423"
       }
@@ -29263,9 +29268,9 @@
           1989,
           1298
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 118,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 424"
       }
@@ -29326,9 +29331,9 @@
           1236,
           1348
         ],
-        "area_sqft": 118,
-        "area_marla": 0.4,
-        "area_label": "~118 sq ft",
+        "area_sqft": 706,
+        "area_marla": 3.1,
+        "area_label": "~3.1 marla",
         "verified": false,
         "display_number": "Plot 425"
       }
@@ -29389,9 +29394,9 @@
           687,
           1351
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 617,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 426"
       }
@@ -29452,9 +29457,9 @@
           844,
           1295
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 108,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 427"
       }
@@ -29515,9 +29520,9 @@
           1058,
           1357
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 649,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 428"
       }
@@ -29602,9 +29607,9 @@
           88,
           1330
         ],
-        "area_sqft": 28,
-        "area_marla": 0.1,
-        "area_label": "~28 sq ft",
+        "area_sqft": 166,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 429"
       }
@@ -29677,9 +29682,9 @@
           173,
           1352
         ],
-        "area_sqft": 100,
-        "area_marla": 0.4,
-        "area_label": "~100 sq ft",
+        "area_sqft": 597,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 430"
       }
@@ -29776,9 +29781,9 @@
           141,
           1399
         ],
-        "area_sqft": 159,
-        "area_marla": 0.6,
-        "area_label": "~159 sq ft",
+        "area_sqft": 948,
+        "area_marla": 4.2,
+        "area_label": "~4.2 marla",
         "verified": false,
         "display_number": "Plot 431"
       }
@@ -29867,9 +29872,9 @@
           526,
           1354
         ],
-        "area_sqft": 63,
-        "area_marla": 0.2,
-        "area_label": "~63 sq ft",
+        "area_sqft": 376,
+        "area_marla": 1.7,
+        "area_label": "~1.7 marla",
         "verified": false,
         "display_number": "Plot 432"
       }
@@ -29954,9 +29959,9 @@
           1605,
           1363
         ],
-        "area_sqft": 62,
-        "area_marla": 0.2,
-        "area_label": "~62 sq ft",
+        "area_sqft": 368,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 433"
       }
@@ -30037,9 +30042,9 @@
           285,
           1361
         ],
-        "area_sqft": 74,
-        "area_marla": 0.3,
-        "area_label": "~74 sq ft",
+        "area_sqft": 442,
+        "area_marla": 2.0,
+        "area_label": "~2.0 marla",
         "verified": false,
         "display_number": "Plot 434"
       }
@@ -30104,9 +30109,9 @@
           1866,
           1315
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 109,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 435"
       }
@@ -30167,9 +30172,9 @@
           1479,
           1367
         ],
-        "area_sqft": 110,
-        "area_marla": 0.4,
-        "area_label": "~110 sq ft",
+        "area_sqft": 658,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 436"
       }
@@ -30234,9 +30239,9 @@
           1199,
           1372
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 651,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 437"
       }
@@ -30289,9 +30294,9 @@
           645,
           1374
         ],
-        "area_sqft": 103,
-        "area_marla": 0.4,
-        "area_label": "~103 sq ft",
+        "area_sqft": 614,
+        "area_marla": 2.7,
+        "area_label": "~2.7 marla",
         "verified": false,
         "display_number": "Plot 438"
       }
@@ -30352,9 +30357,9 @@
           1012,
           1389
         ],
-        "area_sqft": 152,
-        "area_marla": 0.6,
-        "area_label": "~152 sq ft",
+        "area_sqft": 909,
+        "area_marla": 4.0,
+        "area_label": "~4.0 marla",
         "verified": false,
         "display_number": "Plot 439"
       }
@@ -30415,9 +30420,9 @@
           762,
           1339
         ],
-        "area_sqft": 21,
-        "area_marla": 0.1,
-        "area_label": "~21 sq ft",
+        "area_sqft": 126,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 440"
       }
@@ -30474,11 +30479,11 @@
           1441,
           1399
         ],
-        "area_sqft": 123,
-        "area_marla": 0.5,
-        "area_label": "~123 sq ft",
+        "area_sqft": 733,
+        "area_marla": 3.3,
+        "area_label": "~3.3 marla",
         "verified": true,
-        "display_number": "7"
+        "display_number": "Plot 7"
       }
     },
     {
@@ -30537,11 +30542,11 @@
           487,
           1385
         ],
-        "area_sqft": 93,
-        "area_marla": 0.3,
-        "area_label": "~93 sq ft",
+        "area_sqft": 555,
+        "area_marla": 2.5,
+        "area_label": "~2.5 marla",
         "verified": true,
-        "display_number": "9"
+        "display_number": "Plot 9"
       }
     },
     {
@@ -30604,9 +30609,9 @@
           1775,
           1394
         ],
-        "area_sqft": 109,
-        "area_marla": 0.4,
-        "area_label": "~109 sq ft",
+        "area_sqft": 653,
+        "area_marla": 2.9,
+        "area_label": "~2.9 marla",
         "verified": false,
         "display_number": "Plot 443"
       }
@@ -30699,9 +30704,9 @@
           1579,
           1399
         ],
-        "area_sqft": 79,
-        "area_marla": 0.3,
-        "area_label": "~79 sq ft",
+        "area_sqft": 469,
+        "area_marla": 2.1,
+        "area_label": "~2.1 marla",
         "verified": false,
         "display_number": "Plot 444"
       }
@@ -30782,9 +30787,9 @@
           246,
           1392
         ],
-        "area_sqft": 83,
-        "area_marla": 0.3,
-        "area_label": "~83 sq ft",
+        "area_sqft": 497,
+        "area_marla": 2.2,
+        "area_label": "~2.2 marla",
         "verified": false,
         "display_number": "Plot 445"
       }
@@ -30841,11 +30846,11 @@
           952,
           1399
         ],
-        "area_sqft": 129,
-        "area_marla": 0.5,
-        "area_label": "~129 sq ft",
+        "area_sqft": 771,
+        "area_marla": 3.4,
+        "area_label": "~3.4 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -30900,9 +30905,9 @@
           1155,
           1399
         ],
-        "area_sqft": 123,
-        "area_marla": 0.4,
-        "area_label": "~123 sq ft",
+        "area_sqft": 732,
+        "area_marla": 3.3,
+        "area_label": "~3.3 marla",
         "verified": false,
         "display_number": "Plot 447"
       }
@@ -30967,9 +30972,9 @@
           600,
           1392
         ],
-        "area_sqft": 90,
-        "area_marla": 0.3,
-        "area_label": "~90 sq ft",
+        "area_sqft": 536,
+        "area_marla": 2.4,
+        "area_label": "~2.4 marla",
         "verified": false,
         "display_number": "Plot 448"
       }
@@ -31054,9 +31059,9 @@
           1302,
           1399
         ],
-        "area_sqft": 32,
-        "area_marla": 0.1,
-        "area_label": "~32 sq ft",
+        "area_sqft": 194,
+        "area_marla": 0.9,
+        "area_label": "~0.9 marla",
         "verified": false,
         "display_number": "Plot 449"
       }
@@ -31145,9 +31150,9 @@
           449,
           1399
         ],
-        "area_sqft": 57,
-        "area_marla": 0.2,
-        "area_label": "~57 sq ft",
+        "area_sqft": 339,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 450"
       }
@@ -31220,9 +31225,9 @@
           1813,
           1399
         ],
-        "area_sqft": 55,
-        "area_marla": 0.2,
-        "area_label": "~55 sq ft",
+        "area_sqft": 328,
+        "area_marla": 1.5,
+        "area_label": "~1.5 marla",
         "verified": false,
         "display_number": "Plot 451"
       }
@@ -31295,9 +31300,9 @@
           892,
           1399
         ],
-        "area_sqft": 82,
-        "area_marla": 0.3,
-        "area_label": "~82 sq ft",
+        "area_sqft": 491,
+        "area_marla": 2.2,
+        "area_label": "~2.2 marla",
         "verified": false,
         "display_number": "Plot 452"
       }
@@ -31374,11 +31379,11 @@
           1396,
           1399
         ],
-        "area_sqft": 52,
-        "area_marla": 0.2,
-        "area_label": "~52 sq ft",
+        "area_sqft": 310,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": true,
-        "display_number": "2"
+        "display_number": "Plot 2"
       }
     },
     {
@@ -31473,9 +31478,9 @@
           1968,
           1399
         ],
-        "area_sqft": 59,
-        "area_marla": 0.2,
-        "area_label": "~59 sq ft",
+        "area_sqft": 350,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 454"
       }
@@ -31556,9 +31561,9 @@
           1096,
           1399
         ],
-        "area_sqft": 53,
-        "area_marla": 0.2,
-        "area_label": "~53 sq ft",
+        "area_sqft": 319,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": false,
         "display_number": "Plot 455"
       }
@@ -31631,9 +31636,9 @@
           1510,
           1399
         ],
-        "area_sqft": 40,
-        "area_marla": 0.1,
-        "area_label": "~40 sq ft",
+        "area_sqft": 238,
+        "area_marla": 1.1,
+        "area_label": "~1.1 marla",
         "verified": false,
         "display_number": "Plot 456"
       }
@@ -31718,9 +31723,9 @@
           554,
           1399
         ],
-        "area_sqft": 45,
-        "area_marla": 0.2,
-        "area_label": "~45 sq ft",
+        "area_sqft": 270,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 457"
       }
@@ -31789,9 +31794,9 @@
           673,
           1390
         ],
-        "area_sqft": 18,
-        "area_marla": 0.1,
-        "area_label": "~18 sq ft",
+        "area_sqft": 105,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 458"
       }
@@ -31856,9 +31861,9 @@
           821,
           1399
         ],
-        "area_sqft": 30,
-        "area_marla": 0.1,
-        "area_label": "~30 sq ft",
+        "area_sqft": 177,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 459"
       }
@@ -31935,9 +31940,9 @@
           1857,
           1399
         ],
-        "area_sqft": 30,
-        "area_marla": 0.1,
-        "area_label": "~30 sq ft",
+        "area_sqft": 176,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 460"
       }
@@ -32014,9 +32019,9 @@
           1330,
           1399
         ],
-        "area_sqft": 26,
-        "area_marla": 0.1,
-        "area_label": "~26 sq ft",
+        "area_sqft": 156,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 461"
       }
@@ -32101,9 +32106,9 @@
           390,
           1399
         ],
-        "area_sqft": 22,
-        "area_marla": 0.1,
-        "area_label": "~22 sq ft",
+        "area_sqft": 130,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 462"
       }
@@ -32172,9 +32177,9 @@
           1722,
           1399
         ],
-        "area_sqft": 28,
-        "area_marla": 0.1,
-        "area_label": "~28 sq ft",
+        "area_sqft": 166,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 463"
       }
@@ -32240,9 +32245,9 @@
           221,
           455
         ],
-        "area_sqft": 28,
-        "area_marla": 0.1,
-        "area_label": "~28 sq ft",
+        "area_sqft": 165,
+        "area_marla": 0.7,
+        "area_label": "~0.7 marla",
         "verified": false,
         "display_number": "Plot 464"
       }
@@ -32344,9 +32349,9 @@
           245,
           423
         ],
-        "area_sqft": 23,
-        "area_marla": 0.1,
-        "area_label": "~23 sq ft",
+        "area_sqft": 137,
+        "area_marla": 0.6,
+        "area_label": "~0.6 marla",
         "verified": false,
         "display_number": "Plot 465"
       }
@@ -32428,9 +32433,9 @@
           269,
           596
         ],
-        "area_sqft": 45,
-        "area_marla": 0.2,
-        "area_label": "~45 sq ft",
+        "area_sqft": 268,
+        "area_marla": 1.2,
+        "area_label": "~1.2 marla",
         "verified": false,
         "display_number": "Plot 466"
       }
@@ -32500,9 +32505,9 @@
           285,
           729
         ],
-        "area_sqft": 84,
-        "area_marla": 0.3,
-        "area_label": "~84 sq ft",
+        "area_sqft": 503,
+        "area_marla": 2.2,
+        "area_label": "~2.2 marla",
         "verified": false,
         "display_number": "Plot 467"
       }
@@ -32580,9 +32585,9 @@
           394,
           724
         ],
-        "area_sqft": 53,
-        "area_marla": 0.2,
-        "area_label": "~53 sq ft",
+        "area_sqft": 318,
+        "area_marla": 1.4,
+        "area_label": "~1.4 marla",
         "verified": false,
         "display_number": "Plot 468"
       }
@@ -32652,9 +32657,9 @@
           520,
           856
         ],
-        "area_sqft": 160,
-        "area_marla": 0.6,
-        "area_label": "~160 sq ft",
+        "area_sqft": 956,
+        "area_marla": 4.2,
+        "area_label": "~4.2 marla",
         "verified": false,
         "display_number": "Plot 469"
       }
@@ -32740,9 +32745,9 @@
           623,
           785
         ],
-        "area_sqft": 60,
-        "area_marla": 0.2,
-        "area_label": "~60 sq ft",
+        "area_sqft": 360,
+        "area_marla": 1.6,
+        "area_label": "~1.6 marla",
         "verified": false,
         "display_number": "Plot 470"
       }
@@ -32820,9 +32825,9 @@
           727,
           797
         ],
-        "area_sqft": 29,
-        "area_marla": 0.1,
-        "area_label": "~29 sq ft",
+        "area_sqft": 175,
+        "area_marla": 0.8,
+        "area_label": "~0.8 marla",
         "verified": false,
         "display_number": "Plot 471"
       }
@@ -32900,9 +32905,9 @@
           292,
           850
         ],
-        "area_sqft": 106,
-        "area_marla": 0.4,
-        "area_label": "~106 sq ft",
+        "area_sqft": 635,
+        "area_marla": 2.8,
+        "area_label": "~2.8 marla",
         "verified": false,
         "display_number": "Plot 472"
       }
@@ -33008,9 +33013,9 @@
           412,
           908
         ],
-        "area_sqft": 191,
-        "area_marla": 0.7,
-        "area_label": "~191 sq ft",
+        "area_sqft": 1140,
+        "area_marla": 5.1,
+        "area_label": "~5.1 marla",
         "verified": false,
         "display_number": "Plot 473"
       }
@@ -33092,9 +33097,9 @@
           310,
           893
         ],
-        "area_sqft": 16,
-        "area_marla": 0.1,
-        "area_label": "~16 sq ft",
+        "area_sqft": 94,
+        "area_marla": 0.4,
+        "area_label": "~0.4 marla",
         "verified": false,
         "display_number": "Plot 474"
       }
@@ -33160,9 +33165,9 @@
           641,
           843
         ],
-        "area_sqft": 20,
-        "area_marla": 0.1,
-        "area_label": "~20 sq ft",
+        "area_sqft": 117,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 475"
       }
@@ -33220,9 +33225,9 @@
           554,
           886
         ],
-        "area_sqft": 19,
-        "area_marla": 0.1,
-        "area_label": "~19 sq ft",
+        "area_sqft": 115,
+        "area_marla": 0.5,
+        "area_label": "~0.5 marla",
         "verified": false,
         "display_number": "Plot 476"
       }
