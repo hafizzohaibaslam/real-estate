@@ -1,307 +1,414 @@
 'use client';
 
-import { useRef, useEffect, useState, useCallback } from 'react';
-import { useStore, PlotFeature, STATUS_COLORS } from '@/store/plotStore';
-import { ZoomIn, ZoomOut, Maximize, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState, useCallback } from 'react';
+import { useStore, Plot, STATUS_COLORS, formatArea } from '@/store/plotStore';
+import { ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-react';
 
-const MIN_ZOOM_FOR_PINS = 0.4;
-const PIN_BASE_SIZE = 4;
+const PADDING = 100;
+const MIN_ZOOM = 0.1;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 0.15;
+
+interface Transform {
+  x: number;
+  y: number;
+  scale: number;
+}
 
 export function MasterplanView() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLImageElement | null>(null);
+  const { 
+    society, getFilteredPlots, selectedPlot, hoveredPlot,
+    setSelectedPlot, setHoveredPlot 
+  } = useStore();
   
-  const { data, getFilteredPlots, selectedPlot, hoveredPlot, setSelectedPlot, setHoveredPlot } = useStore();
-  
-  const [transform, setTransform] = useState({ x: 0, y: 0, scale: 1 });
+  const [transform, setTransform] = useState<Transform>({ x: 0, y: 0, scale: 0.3 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
-  const [imageLoaded, setImageLoaded] = useState(false);
-
-  const plots = getFilteredPlots();
-  const imgWidth = data?.metadata.image.width || 2000;
-  const imgHeight = data?.metadata.image.height || 1400;
-
-  useEffect(() => {
-    const img = new Image();
-    img.onload = () => {
-      imageRef.current = img;
-      setImageLoaded(true);
-      
-      if (containerRef.current) {
-        const containerWidth = containerRef.current.clientWidth;
-        const containerHeight = containerRef.current.clientHeight;
-        const scaleX = containerWidth / imgWidth;
-        const scaleY = containerHeight / imgHeight;
-        const initialScale = Math.min(scaleX, scaleY) * 0.95;
-        
-        setTransform({
-          x: (containerWidth - imgWidth * initialScale) / 2,
-          y: (containerHeight - imgHeight * initialScale) / 2,
-          scale: initialScale,
-        });
-      }
-    };
-    img.src = '/data/masterplan.png';
-  }, [imgWidth, imgHeight]);
-
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  
+  const filteredPlots = getFilteredPlots();
+  const filteredIds = new Set(filteredPlots.map(p => p.id));
+  
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
-    const img = imageRef.current;
+    if (!canvas || !ctx || !society) return;
     
-    if (!canvas || !ctx || !img || !imageLoaded) return;
+    const { width, height } = canvas;
+    const { scale, x, y } = transform;
     
-    const container = containerRef.current;
-    if (container) {
-      canvas.width = container.clientWidth;
-      canvas.height = container.clientHeight;
-    }
+    ctx.clearRect(0, 0, width, height);
     
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, width, height);
     
     ctx.save();
-    ctx.translate(transform.x, transform.y);
-    ctx.scale(transform.scale, transform.scale);
+    ctx.translate(x + width / 2, y + height / 2);
+    ctx.scale(scale, scale);
     
-    ctx.drawImage(img, 0, 0, imgWidth, imgHeight);
+    const centerX = society.bounds[2] / 2;
+    const centerY = society.bounds[3] / 2;
+    ctx.translate(-centerX, -centerY);
     
-    plots.forEach((plot) => {
-      const coords = plot.geometry.coordinates[0];
-      const isSelected = selectedPlot?.properties.id === plot.properties.id;
-      const isHovered = hoveredPlot?.properties.id === plot.properties.id;
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(-50, -50, society.bounds[2] + 100, society.bounds[3] + 100);
+    
+    for (const road of society.roads) {
+      // Green verge along roads
+      ctx.strokeStyle = '#bbf7d0';
+      ctx.lineWidth = road.width + 20;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       
-      if (isSelected || isHovered) {
-        ctx.beginPath();
-        ctx.moveTo(coords[0][0], coords[0][1]);
-        for (let i = 1; i < coords.length; i++) {
-          ctx.lineTo(coords[i][0], coords[i][1]);
-        }
-        ctx.closePath();
-        
-        if (isSelected) {
-          ctx.fillStyle = 'rgba(220, 235, 255, 0.5)';
-          ctx.strokeStyle = '#3b82f6';
-          ctx.lineWidth = 2.5 / transform.scale;
-        } else {
-          ctx.fillStyle = 'rgba(220, 235, 255, 0.3)';
-          ctx.strokeStyle = '#3b82f6';
-          ctx.lineWidth = 1.5 / transform.scale;
-        }
-        
-        ctx.fill();
-        ctx.stroke();
+      ctx.beginPath();
+      for (const seg of road.segments) {
+        ctx.moveTo(seg.start.x, seg.start.y);
+        ctx.lineTo(seg.end.x, seg.end.y);
       }
-    });
-    
-    const showPins = transform.scale >= MIN_ZOOM_FOR_PINS;
-    
-    if (showPins) {
-      const pinSize = Math.max(2, Math.min(6, PIN_BASE_SIZE / Math.sqrt(transform.scale)));
+      ctx.stroke();
       
-      plots.forEach((plot) => {
-        const [cx, cy] = plot.properties.centroid;
-        const status = plot.properties.status;
-        const pinColor = STATUS_COLORS[status] || '#6b7280';
-        const isSelected = selectedPlot?.properties.id === plot.properties.id;
-        
-        const radius = isSelected ? (pinSize + 1) / transform.scale : pinSize / transform.scale;
+      // Asphalt road
+      ctx.strokeStyle = '#9ca3af';
+      ctx.lineWidth = road.width;
+      
+      ctx.beginPath();
+      for (const seg of road.segments) {
+        ctx.moveTo(seg.start.x, seg.start.y);
+        ctx.lineTo(seg.end.x, seg.end.y);
+      }
+      ctx.stroke();
+      
+      // Center line
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([12, 18]);
+      ctx.beginPath();
+      for (const seg of road.segments) {
+        ctx.moveTo(seg.start.x, seg.start.y);
+        ctx.lineTo(seg.end.x, seg.end.y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    
+    for (const park of society.parks) {
+      ctx.fillStyle = '#bbf7d0';
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 2;
+      
+      ctx.beginPath();
+      ctx.moveTo(park.polygon[0].x, park.polygon[0].y);
+      for (let i = 1; i < park.polygon.length; i++) {
+        ctx.lineTo(park.polygon[i].x, park.polygon[i].y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      const parkW = park.bounds[2] - park.bounds[0];
+      const parkH = park.bounds[3] - park.bounds[1];
+      const treeCount = Math.floor((parkW * parkH) / 8000);
+      
+      for (let i = 0; i < treeCount; i++) {
+        const tx = park.bounds[0] + 20 + Math.random() * (parkW - 40);
+        const ty = park.bounds[1] + 20 + Math.random() * (parkH - 40);
+        const r = 8 + Math.random() * 6;
         
         ctx.beginPath();
-        ctx.arc(cx, cy, radius + 1 / transform.scale, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
+        ctx.arc(tx, ty, r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${130 + Math.random() * 20}, 60%, ${45 + Math.random() * 15}%)`;
         ctx.fill();
+      }
+      
+      if (scale > 0.15) {
+        ctx.fillStyle = '#059669';
+        ctx.font = `bold ${Math.max(12, 16 / scale)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(park.name, park.centroid.x, park.centroid.y);
+      }
+    }
+    
+    for (const amenity of society.amenities) {
+      ctx.fillStyle = '#f3f4f6';
+      ctx.strokeStyle = '#9ca3af';
+      ctx.lineWidth = 2;
+      
+      ctx.beginPath();
+      ctx.moveTo(amenity.polygon[0].x, amenity.polygon[0].y);
+      for (let i = 1; i < amenity.polygon.length; i++) {
+        ctx.lineTo(amenity.polygon[i].x, amenity.polygon[i].y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      ctx.font = `${24 / scale}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(amenity.icon, amenity.centroid.x, amenity.centroid.y);
+      
+      if (scale > 0.2) {
+        ctx.fillStyle = '#374151';
+        ctx.font = `bold ${Math.max(10, 12 / scale)}px Inter, sans-serif`;
+        ctx.fillText(amenity.name, amenity.centroid.x, amenity.centroid.y + 20);
+      }
+    }
+    
+    for (const plot of society.plots) {
+      const isFiltered = filteredIds.has(plot.id);
+      const isSelected = selectedPlot?.id === plot.id;
+      const isHovered = hoveredPlot?.id === plot.id;
+      
+      if (!isFiltered && !isSelected) {
+        ctx.globalAlpha = 0.3;
+      }
+      
+      let fillColor = '#fef3c7';
+      if (plot.type === 'commercial') {
+        fillColor = '#e0e7ff';
+      } else if (isSelected) {
+        fillColor = '#DCEBFF';
+      } else if (isHovered) {
+        fillColor = '#fef9c3';
+      }
+      
+      ctx.fillStyle = fillColor;
+      ctx.strokeStyle = isSelected ? '#3b82f6' : isHovered ? '#fbbf24' : '#d4d4d4';
+      ctx.lineWidth = isSelected ? 3 : isHovered ? 2 : 1;
+      
+      ctx.beginPath();
+      ctx.moveTo(plot.polygon[0].x, plot.polygon[0].y);
+      for (let i = 1; i < plot.polygon.length; i++) {
+        ctx.lineTo(plot.polygon[i].x, plot.polygon[i].y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      
+      ctx.globalAlpha = 1;
+    }
+    
+    if (scale > 0.25) {
+      for (const plot of society.plots) {
+        if (!filteredIds.has(plot.id) && selectedPlot?.id !== plot.id) continue;
         
+        ctx.fillStyle = '#374151';
+        ctx.font = `bold ${Math.max(8, 10 / scale)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(plot.number), plot.centroid.x, plot.centroid.y - 5);
+        
+        ctx.fillStyle = '#6b7280';
+        ctx.font = `${Math.max(6, 8 / scale)}px Inter, sans-serif`;
+        ctx.fillText(formatArea(plot.marla), plot.centroid.x, plot.centroid.y + 8);
+      }
+    }
+    
+    // Only show status pins at medium zoom (0.2-0.5) and limit count
+    if (scale >= 0.2 && scale < 0.5) {
+      const visiblePlots = society.plots.filter(p => filteredIds.has(p.id)).slice(0, 200);
+      for (const plot of visiblePlots) {
+        const pinSize = Math.max(3, 5 / scale);
         ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.fillStyle = pinColor;
+        ctx.arc(plot.centroid.x, plot.centroid.y, pinSize, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
         ctx.fill();
-      });
+        ctx.beginPath();
+        ctx.arc(plot.centroid.x, plot.centroid.y, pinSize - 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = STATUS_COLORS[plot.status];
+        ctx.fill();
+      }
+    }
+    
+    if (scale > 0.15) {
+      ctx.fillStyle = '#1f2937';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      
+      ctx.fillText('Block A', 700, 2400);
+      ctx.fillText('Block B', 2100, 2400);
+      ctx.fillText('Block C', 700, 1000);
+      ctx.fillText('Block D', 2100, 1000);
     }
     
     ctx.restore();
-  }, [transform, plots, selectedPlot, hoveredPlot, imageLoaded, imgWidth, imgHeight]);
-
+    
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = '#e5e7eb';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(width - 120, height - 60, 100, 40, 8);
+    ctx.fill();
+    ctx.stroke();
+    
+    const scaleBarLength = 100 * scale;
+    const realFeet = 100 / scale;
+    
+    ctx.fillStyle = '#374151';
+    ctx.fillRect(width - 110, height - 45, 80, 4);
+    
+    ctx.font = '10px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${Math.round(realFeet)} ft`, width - 70, height - 30);
+    
+    ctx.save();
+    ctx.translate(50, height - 50);
+    ctx.beginPath();
+    ctx.moveTo(0, -20);
+    ctx.lineTo(5, -10);
+    ctx.lineTo(-5, -10);
+    ctx.closePath();
+    ctx.fillStyle = '#ef4444';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0, 20);
+    ctx.lineTo(5, 10);
+    ctx.lineTo(-5, 10);
+    ctx.closePath();
+    ctx.fillStyle = '#e5e7eb';
+    ctx.fill();
+    ctx.font = 'bold 10px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#374151';
+    ctx.fillText('N', 0, -25);
+    ctx.restore();
+    
+  }, [society, transform, filteredIds, selectedPlot, hoveredPlot]);
+  
   useEffect(() => {
-    draw();
-  }, [draw]);
-
-  useEffect(() => {
-    const handleResize = () => draw();
+    const handleResize = () => {
+      if (containerRef.current && canvasRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        setSize({ width: rect.width, height: rect.height });
+        canvasRef.current.width = rect.width * window.devicePixelRatio;
+        canvasRef.current.height = rect.height * window.devicePixelRatio;
+        canvasRef.current.style.width = `${rect.width}px`;
+        canvasRef.current.style.height = `${rect.height}px`;
+        const ctx = canvasRef.current.getContext('2d');
+        if (ctx) ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+    };
+    
+    handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [draw]);
-
-  const screenToImage = useCallback((screenX: number, screenY: number): [number, number] => {
-    const canvas = canvasRef.current;
-    if (!canvas) return [0, 0];
+  }, []);
+  
+  useEffect(() => {
+    draw();
+  }, [draw, size]);
+  
+  const screenToWorld = useCallback((screenX: number, screenY: number) => {
+    if (!society) return { x: 0, y: 0 };
     
-    const rect = canvas.getBoundingClientRect();
-    const x = (screenX - rect.left - transform.x) / transform.scale;
-    const y = (screenY - rect.top - transform.y) / transform.scale;
-    return [x, y];
-  }, [transform]);
-
-  const findPlotAtPoint = useCallback((x: number, y: number): PlotFeature | null => {
-    for (const plot of plots) {
-      const coords = plot.geometry.coordinates[0];
-      if (isPointInPolygon(x, y, coords)) {
-        return plot;
+    const { scale, x, y } = transform;
+    const centerX = society.bounds[2] / 2;
+    const centerY = society.bounds[3] / 2;
+    
+    const worldX = (screenX - size.width / 2 - x) / scale + centerX;
+    const worldY = (screenY - size.height / 2 - y) / scale + centerY;
+    
+    return { x: worldX, y: worldY };
+  }, [transform, society, size]);
+  
+  const findPlotAtPoint = useCallback((wx: number, wy: number): Plot | null => {
+    if (!society) return null;
+    
+    for (const plot of society.plots) {
+      const [minX, minY, maxX, maxY] = plot.bounds;
+      if (wx >= minX && wx <= maxX && wy >= minY && wy <= maxY) {
+        const poly = plot.polygon;
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i].x, yi = poly[i].y;
+          const xj = poly[j].x, yj = poly[j].y;
+          if (((yi > wy) !== (yj > wy)) && (wx < (xj - xi) * (wy - yi) / (yj - yi) + xi)) {
+            inside = !inside;
+          }
+        }
+        if (inside) return plot;
       }
     }
     return null;
-  }, [plots]);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (isDragging) {
-      setTransform((prev) => ({
-        ...prev,
-        x: prev.x + e.movementX,
-        y: prev.y + e.movementY,
-      }));
-      return;
-    }
-    
-    const [x, y] = screenToImage(e.clientX, e.clientY);
-    const plot = findPlotAtPoint(x, y);
-    setHoveredPlot(plot);
-  }, [isDragging, screenToImage, findPlotAtPoint, setHoveredPlot]);
-
-  const handleMouseDown = useCallback((e: React.MouseEvent) => {
-    if (e.button === 0) {
-      setIsDragging(true);
-      setDragStart({ x: e.clientX, y: e.clientY });
-    }
-  }, []);
-
-  const handleMouseUp = useCallback((e: React.MouseEvent) => {
-    const dx = Math.abs(e.clientX - dragStart.x);
-    const dy = Math.abs(e.clientY - dragStart.y);
-    
-    if (dx < 5 && dy < 5) {
-      const [x, y] = screenToImage(e.clientX, e.clientY);
-      const plot = findPlotAtPoint(x, y);
-      setSelectedPlot(plot);
-    }
-    setIsDragging(false);
-  }, [dragStart, screenToImage, findPlotAtPoint, setSelectedPlot]);
-
-  const handleWheel = useCallback((e: React.WheelEvent) => {
-    e.preventDefault();
-    const delta = e.deltaY > 0 ? 0.9 : 1.1;
-    const newScale = Math.max(0.1, Math.min(10, transform.scale * delta));
-    
+  }, [society]);
+  
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setDragStart({ x: e.clientX - transform.x, y: e.clientY - transform.y });
+  };
+  
+  const handleMouseMove = (e: React.MouseEvent) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
     
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    
-    setTransform((prev) => ({
-      scale: newScale,
-      x: mouseX - (mouseX - prev.x) * (newScale / prev.scale),
-      y: mouseY - (mouseY - prev.y) * (newScale / prev.scale),
-    }));
-  }, [transform.scale]);
-
-  const handleZoom = (factor: number) => {
-    const container = containerRef.current;
-    if (!container) return;
-    
-    const centerX = container.clientWidth / 2;
-    const centerY = container.clientHeight / 2;
-    const newScale = Math.max(0.1, Math.min(10, transform.scale * factor));
-    
-    setTransform((prev) => ({
-      scale: newScale,
-      x: centerX - (centerX - prev.x) * (newScale / prev.scale),
-      y: centerY - (centerY - prev.y) * (newScale / prev.scale),
-    }));
-  };
-
-  const handleReset = () => {
-    if (containerRef.current) {
-      const containerWidth = containerRef.current.clientWidth;
-      const containerHeight = containerRef.current.clientHeight;
-      const scaleX = containerWidth / imgWidth;
-      const scaleY = containerHeight / imgHeight;
-      const initialScale = Math.min(scaleX, scaleY) * 0.95;
-      
-      setTransform({
-        x: (containerWidth - imgWidth * initialScale) / 2,
-        y: (containerHeight - imgHeight * initialScale) / 2,
-        scale: initialScale,
-      });
-    }
-  };
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      containerRef.current?.requestFullscreen();
+    if (isDragging) {
+      setTransform(t => ({
+        ...t,
+        x: e.clientX - dragStart.x,
+        y: e.clientY - dragStart.y,
+      }));
     } else {
-      document.exitFullscreen();
+      const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+      const plot = findPlotAtPoint(world.x, world.y);
+      setHoveredPlot(plot);
     }
   };
-
+  
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+  
+  const handleClick = (e: React.MouseEvent) => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    
+    const world = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+    const plot = findPlotAtPoint(world.x, world.y);
+    setSelectedPlot(plot);
+  };
+  
+  const handleWheel = (e: React.WheelEvent) => {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP;
+    setTransform(t => ({
+      ...t,
+      scale: Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, t.scale + delta)),
+    }));
+  };
+  
+  const zoomIn = () => setTransform(t => ({ ...t, scale: Math.min(MAX_ZOOM, t.scale + ZOOM_STEP) }));
+  const zoomOut = () => setTransform(t => ({ ...t, scale: Math.max(MIN_ZOOM, t.scale - ZOOM_STEP) }));
+  const reset = () => setTransform({ x: 0, y: 0, scale: 0.3 });
+  
   return (
-    <div ref={containerRef} className="h-full w-full relative bg-slate-50">
+    <div ref={containerRef} className="h-full w-full relative bg-slate-100">
       <canvas
         ref={canvasRef}
-        className={`w-full h-full ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
-        onMouseMove={handleMouseMove}
         onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        onMouseLeave={() => { setIsDragging(false); setHoveredPlot(null); }}
+        onMouseLeave={handleMouseUp}
+        onClick={handleClick}
         onWheel={handleWheel}
+        className="cursor-grab active:cursor-grabbing"
+        style={{ touchAction: 'none' }}
       />
       
       <div className="absolute top-4 right-4 flex flex-col gap-1 bg-white rounded-xl shadow-lg p-1.5">
-        <button
-          onClick={() => handleZoom(1.5)}
-          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
-          title="Zoom in"
-        >
+        <button onClick={zoomIn} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Zoom in">
           <ZoomIn className="w-5 h-5 text-gray-600" />
         </button>
-        <button
-          onClick={() => handleZoom(0.67)}
-          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
-          title="Zoom out"
-        >
+        <button onClick={zoomOut} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Zoom out">
           <ZoomOut className="w-5 h-5 text-gray-600" />
         </button>
-        <div className="w-full h-px bg-gray-100" />
-        <button
-          onClick={handleReset}
-          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
-          title="Reset view"
-        >
+        <div className="w-full h-px bg-gray-200" />
+        <button onClick={reset} className="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Reset view">
           <RotateCcw className="w-5 h-5 text-gray-600" />
-        </button>
-        <button
-          onClick={toggleFullscreen}
-          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
-          title="Fullscreen"
-        >
-          <Maximize className="w-5 h-5 text-gray-600" />
         </button>
       </div>
     </div>
   );
-}
-
-function isPointInPolygon(x: number, y: number, polygon: number[][]): boolean {
-  let inside = false;
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const xi = polygon[i][0], yi = polygon[i][1];
-    const xj = polygon[j][0], yj = polygon[j][1];
-    
-    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) {
-      inside = !inside;
-    }
-  }
-  return inside;
 }

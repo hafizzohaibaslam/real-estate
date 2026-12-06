@@ -1,18 +1,24 @@
-# Union Town 3D Map
+# Sapphire Gardens - Interactive Real Estate Demo
 
-Private proof-of-concept: Interactive 3D visualization of Union Town housing society, Lahore, Pakistan.
+An interactive real estate visualization platform showcasing a **fictional demo society** in Lahore, Pakistan. Built with Next.js, React Three Fiber, and modern web technologies.
 
-**⚠️ PRIVATE DEMO - DO NOT DISTRIBUTE**  
-The master plan image is copyrighted material.
+**🏠 This is a demo application with synthetic data - not a real housing society.**
 
 ## Features
 
-- **3D Plot Visualization:** Extruded plots color-coded by type (residential, commercial, parks)
-- **Search:** Find plots by number and fly to their location
-- **Fly-Through:** Animated 360° camera tour of the block
-- **2D/3D Toggle:** Switch between top-down and perspective views
-- **Hover Info:** Plot details on mouse hover (number, type, approximate area, status)
-- **Mobile Friendly:** Responsive design with touch controls
+### Views
+- **Masterplan (2D):** Beautiful illustrated vector site plan with roads, parks, and plot labels
+- **3D Model:** Immersive 3D scene with houses, trees, water features, and walkable streets
+- **Park View:** Close-up illustrated view of central park with surrounding plots
+- **Walk Mode:** First-person exploration of the society streets
+
+### Product Features
+- **Search & Filter:** Find plots by block, size, type, status, price range, and features
+- **Payment Calculator:** Calculate down payment and monthly installments
+- **Plot Comparison:** Compare up to 3 plots side by side
+- **Shortlist:** Save favorite plots (localStorage)
+- **Share:** WhatsApp sharing with deep links per plot
+- **Mobile-First:** Responsive design with touch controls and bottom sheets
 
 ## Quick Start
 
@@ -26,88 +32,62 @@ Open http://localhost:3000
 
 ## Vercel Deployment
 
-**Zero-config deployment** - just connect GitHub repo and deploy.
+Zero-config deployment - connect GitHub repo and deploy from `/web` directory.
 
 ```bash
 cd web
-npm run build  # Verify build passes
+npm run build  # Verify build passes locally
 ```
 
-### Environment Variables
+**No environment variables required.**
 
-**None required.** The app uses free tile sources:
-- Satellite: ESRI World Imagery (free tier, no key)
-- Fallback: OpenStreetMap tiles
+## Demo Data
 
-Optional env vars (see `web/.env.example`):
-- `NEXT_PUBLIC_MAP_TILES_URL` - Custom tile server URL
-- `NEXT_PUBLIC_MAP_STYLE_URL` - MapTiler/Mapbox style URL (requires their key)
+The society data is **100% fictional** and generated for demonstration purposes:
 
-### Build Output
+- **Society:** Sapphire Gardens, Lahore (fictional)
+- **Plots:** ~700 residential and commercial plots
+- **Blocks:** A, B, C, D with realistic Pakistani planning
+- **Road widths:** 100ft boulevard, 80/60ft avenues, 40/30ft streets
+- **Plot sizes:** 5, 7, 10 marla, 1 kanal, 2 kanal (standard Pakistani sizes)
+- **Amenities:** Parks, mosque, school, hospital, sports ground, lake
+- **Prices:** Realistic Lahore market ranges (demo only)
 
-- Static export compatible
-- ~532KB GeoJSON data file
-- No server-side API routes
+All status badges, prices, and approval marks are **demo data for illustration only**.
 
 ## Project Structure
 
 ```
-├── data/                    # Source data (not deployed)
-│   ├── master-plan.jpg      # Source image (add manually)
-│   └── geojson/             # Extraction outputs
-├── extraction/              # Python extraction pipeline
-│   ├── extract_plots_v3.py  # Main extraction script
-│   ├── georeference.py      # Coordinate transformation
-│   ├── requirements.txt     # Python dependencies
-│   └── README.md            # Pipeline documentation
+├── scripts/                 # Data generation
+│   └── generate_society.ts  # Society generator (deterministic seed)
+├── extraction/              # Legacy extraction scripts (reference only)
 └── web/                     # Next.js app (deploy this)
     ├── src/
-    │   ├── app/             # Next.js app router
-    │   └── components/      # React components
-    └── public/data/         # GeoJSON (deployed with app)
+    │   ├── app/             # Pages and routes
+    │   ├── components/      # React components
+    │   └── store/           # Zustand state management
+    └── public/data/         # Generated society.json
 ```
-
-## Current Block: Block C (CKC Area)
-
-**Extraction Results:**
-| Metric | Value |
-|--------|-------|
-| Plots detected | 463 |
-| Parks detected | 13 |
-| OCR success | 61 (13.2%) |
-| High confidence | 30 |
-| Need review | 402 |
-
-**Georeferencing:**
-- Method: Affine transformation (approximate)
-- Scale: 5.5 pixels/foot (from 30' street width)
-- Center: 31.4195°N, 74.2498°E
-- ⚠️ Approximate coordinates - not survey-grade
-
-## Extending to Full Society
-
-1. **Add master plan:** Copy `master-plan.jpg` to `data/`
-2. **Configure region:** Edit `BLOCK_REGION` in `extraction/extract_plots_v3.py`
-3. **Run extraction:**
-   ```bash
-   pip install -r extraction/requirements.txt
-   python3 extraction/extract_plots_v3.py
-   python3 extraction/georeference.py
-   ```
-4. **Copy output:** Move `plots_geo.geojson` to `web/public/data/`
-
-**Improvement suggestions:**
-- Use PaddleOCR for better small-text recognition
-- Build verification UI for manual plot number entry
-- Establish ground control points per block for accurate georeferencing
 
 ## Tech Stack
 
-- **Extraction:** Python 3.12, OpenCV, Tesseract OCR, Shapely
-- **Frontend:** Next.js 15, TypeScript, Tailwind CSS
-- **Map:** MapLibre GL JS (3D fill-extrusion)
-- **Tiles:** ESRI World Imagery (satellite), OpenStreetMap (fallback)
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS
+- **3D:** React Three Fiber v9, Three.js, @react-three/drei v10
+- **State:** Zustand
+- **Animation:** Framer Motion
+- **Fonts:** Inter (Google Fonts)
+
+## Regenerating Society Data
+
+```bash
+cd scripts
+npx ts-node generate_society.ts
+```
+
+The generator uses a deterministic seed for reproducible output.
 
 ## License
 
-Private - All rights reserved. The master plan image is copyrighted material and not included in this repository.
+MIT - Demo application for educational and portfolio purposes.
+
+**Disclaimer:** This is a fictional demonstration. Any resemblance to real housing societies, prices, or availability is coincidental. Do not use for actual real estate transactions.

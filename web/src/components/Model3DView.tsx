@@ -1,272 +1,384 @@
 'use client';
 
-import { useMemo, Suspense, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Line } from '@react-three/drei';
-import { useStore, PlotFeature, STATUS_COLORS } from '@/store/plotStore';
+import { useMemo, Suspense, useRef, useEffect } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { OrbitControls, Sky, Line, Text, Environment } from '@react-three/drei';
+import { useStore, Plot, STATUS_COLORS } from '@/store/plotStore';
 import * as THREE from 'three';
-import { ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, Focus } from 'lucide-react';
 
-const PASTEL_STATUS_COLORS: Record<string, string> = {
+const SCALE = 0.01;
+const CENTER_X = 1400;
+const CENTER_Y = 1600;
+
+const PASTEL_STATUS: Record<string, string> = {
   available: '#bbf7d0',
   reserved: '#fef08a',
   sold: '#fecaca',
-  unavailable: '#e5e7eb',
-  park: '#a7f3d0',
+  possession: '#bfdbfe',
 };
-
-const SCALE = 0.005;
-const OFFSET_X = 1000;
-const OFFSET_Y = 700;
 
 function Ground() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
-      <planeGeometry args={[25, 20]} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow>
+      <planeGeometry args={[60, 60]} />
       <meshStandardMaterial color="#f1f5f9" />
     </mesh>
   );
 }
 
+function Road({ segments, width }: { segments: Array<{ start: { x: number; y: number }; end: { x: number; y: number } }>; width: number }) {
+  return (
+    <>
+      {segments.map((seg, i) => {
+        const dx = seg.end.x - seg.start.x;
+        const dy = seg.end.y - seg.start.y;
+        const length = Math.hypot(dx, dy) * SCALE;
+        const angle = Math.atan2(dy, dx);
+        const cx = ((seg.start.x + seg.end.x) / 2 - CENTER_X) * SCALE;
+        const cy = ((seg.start.y + seg.end.y) / 2 - CENTER_Y) * SCALE;
+        
+        return (
+          <group key={i} position={[cx, 0.001, cy]} rotation={[0, -angle, 0]}>
+            <mesh receiveShadow>
+              <boxGeometry args={[length, 0.02, width * SCALE]} />
+              <meshStandardMaterial color="#94a3b8" roughness={1} />
+            </mesh>
+            <Line
+              points={[[-length / 2, 0.015, 0], [length / 2, 0.015, 0]]}
+              color="#ffffff"
+              lineWidth={1}
+              dashed
+              dashSize={0.1}
+              gapSize={0.15}
+            />
+          </group>
+        );
+      })}
+    </>
+  );
+}
+
 function PlotMesh({ plot, isSelected, isHovered, onClick, onHover }: {
-  plot: PlotFeature;
+  plot: Plot;
   isSelected: boolean;
   isHovered: boolean;
   onClick: () => void;
-  onHover: (hovered: boolean) => void;
+  onHover: (h: boolean) => void;
 }) {
-  const coords = plot.geometry.coordinates[0];
-  const status = plot.properties.status;
-  
-  const shape = useMemo(() => {
-    const s = new THREE.Shape();
-    s.moveTo((coords[0][0] - OFFSET_X) * SCALE, (OFFSET_Y - coords[0][1]) * SCALE);
-    for (let i = 1; i < coords.length; i++) {
-      s.lineTo((coords[i][0] - OFFSET_X) * SCALE, (OFFSET_Y - coords[i][1]) * SCALE);
-    }
-    s.closePath();
-    return s;
-  }, [coords]);
-  
-  const color = isSelected ? '#DCEBFF' : isHovered ? '#e0f2fe' : PASTEL_STATUS_COLORS[status] || '#f3f4f6';
+  const color = isSelected ? '#DCEBFF' : isHovered ? '#fef9c3' : PASTEL_STATUS[plot.status] || '#fef3c7';
+  const cx = (plot.centroid.x - CENTER_X) * SCALE;
+  const cy = (plot.centroid.y - CENTER_Y) * SCALE;
+  const w = (plot.bounds[2] - plot.bounds[0]) * SCALE;
+  const h = (plot.bounds[3] - plot.bounds[1]) * SCALE;
   
   return (
-    <mesh
-      rotation={[-Math.PI / 2, 0, 0]}
-      position={[0, 0.001, 0]}
-      onClick={(e) => { e.stopPropagation(); onClick(); }}
-      onPointerOver={(e) => { e.stopPropagation(); onHover(true); }}
-      onPointerOut={() => onHover(false)}
-      receiveShadow
-    >
-      <shapeGeometry args={[shape]} />
-      <meshStandardMaterial color={color} side={THREE.DoubleSide} />
-    </mesh>
+    <group position={[cx, 0.01, cy]}>
+      <mesh
+        receiveShadow
+        onClick={(e) => { e.stopPropagation(); onClick(); }}
+        onPointerOver={(e) => { e.stopPropagation(); onHover(true); }}
+        onPointerOut={() => onHover(false)}
+      >
+        <boxGeometry args={[w, 0.02, h]} />
+        <meshStandardMaterial color={color} />
+      </mesh>
+      <Line
+        points={[
+          [-w/2, 0.015, -h/2], [w/2, 0.015, -h/2], [w/2, 0.015, h/2], [-w/2, 0.015, h/2], [-w/2, 0.015, -h/2]
+        ]}
+        color={isSelected ? '#3b82f6' : '#a3a3a3'}
+        lineWidth={isSelected ? 2 : 1}
+      />
+    </group>
   );
 }
 
-function PlotOutline({ plot }: { plot: PlotFeature }) {
-  const coords = plot.geometry.coordinates[0];
-  
-  const points = useMemo(() => {
-    return coords.map(([x, y]) => 
-      [(x - OFFSET_X) * SCALE, 0.003, (y - OFFSET_Y) * SCALE] as [number, number, number]
-    );
-  }, [coords]);
+function StatusPin({ plot, isSelected }: { plot: Plot; isSelected: boolean }) {
+  const cx = (plot.centroid.x - CENTER_X) * SCALE;
+  const cy = (plot.centroid.y - CENTER_Y) * SCALE;
+  const color = isSelected ? '#3b82f6' : STATUS_COLORS[plot.status];
   
   return (
-    <Line
-      points={[...points, points[0]]}
-      color="#94a3b8"
-      lineWidth={1}
-    />
-  );
-}
-
-function StatusPin({ plot, isSelected }: { plot: PlotFeature; isSelected: boolean }) {
-  const [cx, cy] = plot.properties.centroid;
-  const x = (cx - OFFSET_X) * SCALE;
-  const z = (cy - OFFSET_Y) * SCALE;
-  const color = isSelected ? '#3b82f6' : STATUS_COLORS[plot.properties.status] || '#6b7280';
-  
-  return (
-    <group position={[x, 0.12, z]}>
+    <group position={[cx, 0.15, cy]}>
       <mesh>
-        <sphereGeometry args={[0.035, 16, 16]} />
+        <sphereGeometry args={[0.04, 16, 16]} />
         <meshStandardMaterial color="#ffffff" />
       </mesh>
       <mesh>
-        <sphereGeometry args={[0.025, 16, 16]} />
+        <sphereGeometry args={[0.03, 16, 16]} />
         <meshStandardMaterial color={color} />
       </mesh>
     </group>
   );
 }
 
-function Tree({ position, size = 0.12 }: { position: [number, number, number]; size?: number }) {
-  const hue = 130 + Math.random() * 15;
+function Tree({ position, size = 0.15 }: { position: [number, number, number]; size?: number }) {
+  const hue = 128 + Math.random() * 20;
   
   return (
     <group position={position}>
-      <mesh position={[0, size * 0.35, 0]} castShadow>
-        <cylinderGeometry args={[0.012, 0.015, size * 0.7, 6]} />
-        <meshStandardMaterial color="#a1a1aa" />
+      <mesh position={[0, size * 0.4, 0]} castShadow>
+        <cylinderGeometry args={[0.015, 0.02, size * 0.8, 6]} />
+        <meshStandardMaterial color="#a3a3a3" />
       </mesh>
-      <mesh position={[0, size * 0.9, 0]} castShadow>
-        <sphereGeometry args={[size * 0.5, 10, 10]} />
-        <meshStandardMaterial color={`hsl(${hue}, 65%, 55%)`} />
+      <mesh position={[0, size, 0]} castShadow>
+        <sphereGeometry args={[size * 0.6, 10, 10]} />
+        <meshStandardMaterial color={`hsl(${hue}, 55%, 50%)`} />
       </mesh>
     </group>
   );
 }
 
-function House({ position }: { position: [number, number, number] }) {
+function House({ position, width, depth }: { position: [number, number, number]; width: number; depth: number }) {
+  const h = 0.08 + Math.random() * 0.04;
+  const hasRoof = Math.random() > 0.4;
+  
   return (
     <group position={position}>
-      <mesh position={[0, 0.045, 0]} castShadow receiveShadow>
-        <boxGeometry args={[0.09, 0.09, 0.07]} />
+      <mesh position={[0, h / 2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[width * 0.7, h, depth * 0.7]} />
         <meshStandardMaterial color="#fafafa" />
       </mesh>
-      <mesh position={[0, 0.1, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
-        <coneGeometry args={[0.055, 0.045, 4]} />
-        <meshStandardMaterial color="#e5e5e5" />
-      </mesh>
+      {hasRoof && (
+        <mesh position={[0, h + 0.015, 0]} rotation={[0, Math.PI / 4, 0]} castShadow>
+          <coneGeometry args={[Math.max(width, depth) * 0.5, 0.04, 4]} />
+          <meshStandardMaterial color="#e5e5e5" />
+        </mesh>
+      )}
     </group>
   );
 }
 
-function InstancedTrees({ plots }: { plots: PlotFeature[] }) {
-  const treeData = useMemo(() => {
-    const trees: { pos: [number, number, number]; size: number }[] = [];
-    
-    plots.forEach((plot) => {
-      if (plot.properties.type === 'park' || plot.properties.status === 'park') {
-        const [cx, cy] = plot.properties.centroid;
-        const baseX = (cx - OFFSET_X) * SCALE;
-        const baseZ = (cy - OFFSET_Y) * SCALE;
-        
-        const count = 3 + Math.floor(Math.random() * 3);
-        for (let i = 0; i < count; i++) {
-          trees.push({
-            pos: [
-              baseX + (Math.random() - 0.5) * 0.25,
-              0,
-              baseZ + (Math.random() - 0.5) * 0.25,
-            ],
-            size: 0.08 + Math.random() * 0.06,
-          });
-        }
-      }
-    });
-    
-    const roadTreeSpacing = 0.3;
-    for (let x = -4; x <= 4; x += roadTreeSpacing) {
-      if (Math.random() > 0.4) {
-        trees.push({ pos: [x, 0, 3.2], size: 0.07 + Math.random() * 0.04 });
-        trees.push({ pos: [x, 0, -3.2], size: 0.07 + Math.random() * 0.04 });
-      }
+function Park({ park }: { park: { centroid: { x: number; y: number }; bounds: [number, number, number, number]; features: string[] } }) {
+  const cx = (park.centroid.x - CENTER_X) * SCALE;
+  const cy = (park.centroid.y - CENTER_Y) * SCALE;
+  const w = (park.bounds[2] - park.bounds[0]) * SCALE;
+  const h = (park.bounds[3] - park.bounds[1]) * SCALE;
+  
+  const hasLake = park.features.includes('lake');
+  
+  const trees = useMemo(() => {
+    const t: [number, number, number][] = [];
+    const count = Math.floor((w * h) * 20);
+    for (let i = 0; i < count; i++) {
+      t.push([
+        cx + (Math.random() - 0.5) * w * 0.8,
+        0,
+        cy + (Math.random() - 0.5) * h * 0.8,
+      ]);
     }
-    for (let z = -3; z <= 3; z += roadTreeSpacing) {
-      if (Math.random() > 0.5) {
-        trees.push({ pos: [4.5, 0, z], size: 0.07 + Math.random() * 0.04 });
-        trees.push({ pos: [-4.5, 0, z], size: 0.07 + Math.random() * 0.04 });
-      }
-    }
-    
-    return trees;
-  }, [plots]);
+    return t;
+  }, [cx, cy, w, h]);
   
   return (
-    <>
-      {treeData.map((t, i) => (
-        <Tree key={i} position={t.pos} size={t.size} />
+    <group>
+      <mesh position={[cx, 0.005, cy]} receiveShadow>
+        <boxGeometry args={[w, 0.01, h]} />
+        <meshStandardMaterial color="#86efac" />
+      </mesh>
+      
+      {hasLake && (
+        <mesh position={[cx, 0.008, cy]} receiveShadow>
+          <circleGeometry args={[Math.min(w, h) * 0.25, 32]} />
+          <meshStandardMaterial color="#7dd3fc" transparent opacity={0.8} />
+        </mesh>
+      )}
+      
+      {trees.map((pos, i) => (
+        <Tree key={i} position={pos} size={0.1 + Math.random() * 0.08} />
       ))}
-    </>
+    </group>
   );
 }
 
-function InstancedHouses({ plots }: { plots: PlotFeature[] }) {
-  const houseData = useMemo(() => {
-    const houses: { pos: [number, number, number] }[] = [];
-    
-    plots.forEach((plot) => {
-      if (plot.properties.status === 'sold' && plot.properties.type !== 'park') {
-        if (Math.random() > 0.5) {
-          const [cx, cy] = plot.properties.centroid;
-          houses.push({
-            pos: [(cx - OFFSET_X) * SCALE, 0, (cy - OFFSET_Y) * SCALE],
-          });
-        }
-      }
-    });
-    
-    return houses;
-  }, [plots]);
+function Amenity({ amenity }: { amenity: { type: string; centroid: { x: number; y: number }; bounds: [number, number, number, number] } }) {
+  const cx = (amenity.centroid.x - CENTER_X) * SCALE;
+  const cy = (amenity.centroid.y - CENTER_Y) * SCALE;
+  const w = (amenity.bounds[2] - amenity.bounds[0]) * SCALE;
+  const h = (amenity.bounds[3] - amenity.bounds[1]) * SCALE;
+  
+  const isMosque = amenity.type === 'mosque';
+  const isGate = amenity.type === 'gate';
   
   return (
-    <>
-      {houseData.map((h, i) => (
-        <House key={i} position={h.pos} />
-      ))}
-    </>
+    <group position={[cx, 0, cy]}>
+      <mesh position={[0, 0.08, 0]} castShadow receiveShadow>
+        <boxGeometry args={[w * 0.8, 0.16, h * 0.8]} />
+        <meshStandardMaterial color="#f5f5f5" />
+      </mesh>
+      
+      {isMosque && (
+        <>
+          <mesh position={[0, 0.22, 0]} castShadow>
+            <sphereGeometry args={[w * 0.25, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            <meshStandardMaterial color="#22c55e" />
+          </mesh>
+          <mesh position={[w * 0.3, 0.3, 0]} castShadow>
+            <cylinderGeometry args={[0.02, 0.02, 0.4, 8]} />
+            <meshStandardMaterial color="#f5f5f5" />
+          </mesh>
+        </>
+      )}
+      
+      {isGate && (
+        <>
+          <mesh position={[-w * 0.4, 0.2, 0]} castShadow>
+            <boxGeometry args={[0.1, 0.4, 0.1]} />
+            <meshStandardMaterial color="#a3a3a3" />
+          </mesh>
+          <mesh position={[w * 0.4, 0.2, 0]} castShadow>
+            <boxGeometry args={[0.1, 0.4, 0.1]} />
+            <meshStandardMaterial color="#a3a3a3" />
+          </mesh>
+          <mesh position={[0, 0.35, 0]} castShadow>
+            <boxGeometry args={[w * 0.9, 0.08, 0.15]} />
+            <meshStandardMaterial color="#a3a3a3" />
+          </mesh>
+        </>
+      )}
+    </group>
   );
+}
+
+function CameraController() {
+  const { cameraTarget, selectedPlot } = useStore();
+  const { camera } = useThree();
+  const targetRef = useRef(new THREE.Vector3());
+  
+  useFrame(() => {
+    if (selectedPlot) {
+      const cx = (selectedPlot.centroid.x - CENTER_X) * SCALE;
+      const cy = (selectedPlot.centroid.y - CENTER_Y) * SCALE;
+      targetRef.current.set(cx, 0, cy);
+    }
+  });
+  
+  return null;
 }
 
 function Scene() {
-  const { getFilteredPlots, selectedPlot, hoveredPlot, setSelectedPlot, setHoveredPlot } = useStore();
+  const { society, getFilteredPlots, selectedPlot, hoveredPlot, setSelectedPlot, setHoveredPlot } = useStore();
+  
+  if (!society) return null;
+  
   const plots = getFilteredPlots();
+  const plotIds = new Set(plots.map(p => p.id));
+  
+  const houses = useMemo(() => {
+    return society.plots
+      .filter(p => (p.status === 'sold' || p.status === 'possession') && p.type === 'residential')
+      .map(p => ({
+        position: [(p.centroid.x - CENTER_X) * SCALE, 0, (p.centroid.y - CENTER_Y) * SCALE] as [number, number, number],
+        width: (p.bounds[2] - p.bounds[0]) * SCALE,
+        depth: (p.bounds[3] - p.bounds[1]) * SCALE,
+      }));
+  }, [society.plots]);
+  
+  const roadTrees = useMemo(() => {
+    const trees: [number, number, number][] = [];
+    for (const road of society.roads) {
+      if (road.type !== 'boulevard' && road.type !== 'avenue') continue;
+      
+      for (const seg of road.segments) {
+        const dx = seg.end.x - seg.start.x;
+        const dy = seg.end.y - seg.start.y;
+        const length = Math.hypot(dx, dy);
+        const steps = Math.floor(length / 50);
+        
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const x = seg.start.x + dx * t;
+          const y = seg.start.y + dy * t;
+          const offset = (road.width / 2 + 15) * SCALE;
+          
+          const perpX = -dy / length * offset;
+          const perpY = dx / length * offset;
+          
+          trees.push([
+            (x - CENTER_X) * SCALE + perpX,
+            0,
+            (y - CENTER_Y) * SCALE + perpY,
+          ]);
+          trees.push([
+            (x - CENTER_X) * SCALE - perpX,
+            0,
+            (y - CENTER_Y) * SCALE - perpY,
+          ]);
+        }
+      }
+    }
+    return trees;
+  }, [society.roads]);
   
   return (
     <>
-      <ambientLight intensity={0.75} />
+      <ambientLight intensity={0.6} />
       <directionalLight
-        position={[8, 12, 8]}
-        intensity={0.55}
+        position={[20, 30, 20]}
+        intensity={0.8}
         castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-far={40}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-far={100}
+        shadow-camera-left={-30}
+        shadow-camera-right={30}
+        shadow-camera-top={30}
+        shadow-camera-bottom={-30}
         shadow-bias={-0.0001}
       />
-      <hemisphereLight intensity={0.3} groundColor="#e0f2fe" />
+      <hemisphereLight intensity={0.3} groundColor="#dcfce7" />
       
       <Ground />
       
-      {plots.map((plot) => (
-        <group key={plot.properties.id}>
-          <PlotMesh
-            plot={plot}
-            isSelected={selectedPlot?.properties.id === plot.properties.id}
-            isHovered={hoveredPlot?.properties.id === plot.properties.id}
-            onClick={() => setSelectedPlot(plot)}
-            onHover={(h) => setHoveredPlot(h ? plot : null)}
-          />
-          <PlotOutline plot={plot} />
-          <StatusPin 
-            plot={plot} 
-            isSelected={selectedPlot?.properties.id === plot.properties.id}
-          />
-        </group>
+      {society.roads.map(road => (
+        <Road key={road.id} segments={road.segments} width={road.width} />
       ))}
       
-      <InstancedTrees plots={plots} />
-      <InstancedHouses plots={plots} />
+      {society.parks.map(park => (
+        <Park key={park.id} park={park} />
+      ))}
+      
+      {society.amenities.map(amenity => (
+        <Amenity key={amenity.id} amenity={amenity} />
+      ))}
+      
+      {society.plots.map(plot => (
+        <PlotMesh
+          key={plot.id}
+          plot={plot}
+          isSelected={selectedPlot?.id === plot.id}
+          isHovered={hoveredPlot?.id === plot.id}
+          onClick={() => setSelectedPlot(plot)}
+          onHover={(h) => setHoveredPlot(h ? plot : null)}
+        />
+      ))}
+      
+      {society.plots.filter(p => plotIds.has(p.id)).slice(0, 300).map(plot => (
+        <StatusPin key={plot.id} plot={plot} isSelected={selectedPlot?.id === plot.id} />
+      ))}
+      
+      {houses.slice(0, 200).map((h, i) => (
+        <House key={i} position={h.position} width={h.width} depth={h.depth} />
+      ))}
+      
+      {roadTrees.slice(0, 400).map((pos, i) => (
+        <Tree key={i} position={pos} size={0.12 + Math.random() * 0.05} />
+      ))}
+      
+      <CameraController />
       
       <OrbitControls
         makeDefault
         minPolarAngle={Math.PI / 8}
-        maxPolarAngle={Math.PI / 2.3}
-        minDistance={2}
-        maxDistance={12}
+        maxPolarAngle={Math.PI / 2.2}
+        minDistance={3}
+        maxDistance={40}
         target={[0, 0, 0]}
         enableDamping
         dampingFactor={0.05}
-        rotateSpeed={0.5}
-        zoomSpeed={0.8}
       />
+      
+      <Sky sunPosition={[100, 50, 100]} />
     </>
   );
 }
@@ -274,8 +386,8 @@ function Scene() {
 function LoadingFallback() {
   return (
     <group>
-      <mesh position={[0, 0.25, 0]}>
-        <boxGeometry args={[0.5, 0.5, 0.5]} />
+      <mesh position={[0, 0.5, 0]}>
+        <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#e5e7eb" />
       </mesh>
       <ambientLight intensity={0.5} />
@@ -285,10 +397,10 @@ function LoadingFallback() {
 
 export function Model3DView() {
   return (
-    <div className="h-full w-full relative bg-gradient-to-b from-sky-100 via-sky-50 to-white">
+    <div className="h-full w-full relative bg-gradient-to-b from-sky-200 via-sky-100 to-white">
       <Canvas
         shadows
-        camera={{ position: [4, 5, 4], fov: 50 }}
+        camera={{ position: [15, 20, 15], fov: 45 }}
         gl={{ antialias: true, alpha: true }}
         dpr={[1, 2]}
       >

@@ -1,107 +1,67 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { useStore, ViewMode } from '@/store/plotStore';
-import { Map, Box, TreePine, ChevronUp } from 'lucide-react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useStore, ViewMode } from '@/store/plotStore';
+import { Map, Box, TreePine, Footprints, ChevronUp, Home } from 'lucide-react';
 
-const VIEW_OPTIONS: { value: ViewMode; label: string; icon: typeof Map; description: string }[] = [
-  { 
-    value: 'masterplan', 
-    label: 'Masterplan', 
-    icon: Map,
-    description: 'Original site plan with plot overlays'
-  },
-  { 
-    value: '3d-model', 
-    label: '3D Model', 
-    icon: Box,
-    description: 'Interactive 3D view of the site'
-  },
-  { 
-    value: 'park-view', 
-    label: 'Park View', 
-    icon: TreePine,
-    description: 'Illustrated park and surroundings'
-  },
+const VIEW_OPTIONS: { mode: ViewMode; label: string; icon: React.ReactNode }[] = [
+  { mode: 'landing', label: 'Home', icon: <Home className="w-4 h-4" /> },
+  { mode: 'masterplan', label: 'Masterplan', icon: <Map className="w-4 h-4" /> },
+  { mode: '3d-model', label: '3D Model', icon: <Box className="w-4 h-4" /> },
+  { mode: 'park-view', label: 'Park View', icon: <TreePine className="w-4 h-4" /> },
+  { mode: 'walk', label: 'Walk Mode', icon: <Footprints className="w-4 h-4" /> },
 ];
 
 export function ViewSwitcher() {
   const { viewMode, setViewMode } = useStore();
   const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   
-  const currentView = VIEW_OPTIONS.find(v => v.value === viewMode) || VIEW_OPTIONS[0];
-  const CurrentIcon = currentView.icon;
-  
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-  
-  const handleSelect = (mode: ViewMode) => {
-    setViewMode(mode);
-    setIsOpen(false);
-  };
+  const currentView = VIEW_OPTIONS.find(v => v.mode === viewMode) || VIEW_OPTIONS[1];
   
   return (
-    <div 
-      ref={dropdownRef}
-      className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
-    >
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.15 }}
-            className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 bg-white rounded-2xl shadow-xl overflow-hidden"
-          >
-            {VIEW_OPTIONS.map((option) => {
-              const Icon = option.icon;
-              const isActive = option.value === viewMode;
-              
-              return (
+    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20">
+      <div className="relative">
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden"
+            >
+              {VIEW_OPTIONS.map((option) => (
                 <button
-                  key={option.value}
-                  onClick={() => handleSelect(option.value)}
-                  className={`w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-50 transition-colors ${
-                    isActive ? 'bg-emerald-50' : ''
+                  key={option.mode}
+                  onClick={() => {
+                    setViewMode(option.mode);
+                    setIsOpen(false);
+                  }}
+                  className={`flex items-center gap-3 w-full px-5 py-3 text-sm transition-colors whitespace-nowrap ${
+                    viewMode === option.mode
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'text-gray-700 hover:bg-gray-50'
                   }`}
                 >
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    isActive ? 'bg-emerald-500 text-white' : 'bg-gray-100 text-gray-600'
-                  }`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="text-left">
-                    <p className={`text-sm font-medium ${isActive ? 'text-emerald-700' : 'text-gray-900'}`}>
-                      {option.label}
-                    </p>
-                    <p className="text-xs text-gray-500">{option.description}</p>
-                  </div>
+                  {option.icon}
+                  {option.label}
                 </button>
-              );
-            })}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-5 py-3 bg-white rounded-full shadow-lg hover:shadow-xl transition-all"
-      >
-        <CurrentIcon className="w-5 h-5 text-emerald-600" />
-        <span className="font-medium text-gray-800">{currentView.label}</span>
-        <ChevronUp className={`w-4 h-4 text-gray-500 transition-transform ${isOpen ? '' : 'rotate-180'}`} />
-      </button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center gap-3 px-5 py-3 bg-white rounded-2xl shadow-xl border border-gray-100 text-gray-900 font-medium"
+        >
+          {currentView.icon}
+          {currentView.label}
+          <ChevronUp className={`w-4 h-4 text-gray-400 transition-transform ${isOpen ? '' : 'rotate-180'}`} />
+        </motion.button>
+      </div>
     </div>
   );
 }
