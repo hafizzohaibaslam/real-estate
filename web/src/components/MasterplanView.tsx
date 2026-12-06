@@ -4,34 +4,20 @@ import { useRef, useEffect, useState, useCallback } from 'react';
 import { useStore, PlotFeature, STATUS_COLORS } from '@/store/plotStore';
 import { ZoomIn, ZoomOut, Maximize, RotateCcw } from 'lucide-react';
 
-const STATUS_FILL_COLORS: Record<string, string> = {
-  available: 'rgba(34, 197, 94, 0.15)',
-  reserved: 'rgba(245, 158, 11, 0.15)',
-  sold: 'rgba(239, 68, 68, 0.15)',
-  unavailable: 'rgba(107, 114, 128, 0.15)',
-  park: 'rgba(16, 185, 129, 0.25)',
-};
-
-const STATUS_STROKE_COLORS: Record<string, string> = {
-  available: 'rgba(34, 197, 94, 0.6)',
-  reserved: 'rgba(245, 158, 11, 0.6)',
-  sold: 'rgba(239, 68, 68, 0.6)',
-  unavailable: 'rgba(107, 114, 128, 0.6)',
-  park: 'rgba(16, 185, 129, 0.8)',
-};
+const MIN_ZOOM_FOR_PINS = 0.4;
+const PIN_BASE_SIZE = 4;
 
 export function MasterplanView() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
   
-  const { data, getFilteredPlots, selectedPlot, hoveredPlot, setSelectedPlot, setHoveredPlot, isLabelMode } = useStore();
+  const { data, getFilteredPlots, selectedPlot, hoveredPlot, setSelectedPlot, setHoveredPlot } = useStore();
   
   const [transform, setTransform] = useState({ x: 0, y: 0, scale: 1 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [imageLoaded, setImageLoaded] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const plots = getFilteredPlots();
   const imgWidth = data?.metadata.image.width || 2000;
@@ -85,51 +71,56 @@ export function MasterplanView() {
     
     plots.forEach((plot) => {
       const coords = plot.geometry.coordinates[0];
-      const status = plot.properties.status;
       const isSelected = selectedPlot?.properties.id === plot.properties.id;
       const isHovered = hoveredPlot?.properties.id === plot.properties.id;
       
-      ctx.beginPath();
-      ctx.moveTo(coords[0][0], coords[0][1]);
-      for (let i = 1; i < coords.length; i++) {
-        ctx.lineTo(coords[i][0], coords[i][1]);
+      if (isSelected || isHovered) {
+        ctx.beginPath();
+        ctx.moveTo(coords[0][0], coords[0][1]);
+        for (let i = 1; i < coords.length; i++) {
+          ctx.lineTo(coords[i][0], coords[i][1]);
+        }
+        ctx.closePath();
+        
+        if (isSelected) {
+          ctx.fillStyle = 'rgba(220, 235, 255, 0.5)';
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 2.5 / transform.scale;
+        } else {
+          ctx.fillStyle = 'rgba(220, 235, 255, 0.3)';
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 1.5 / transform.scale;
+        }
+        
+        ctx.fill();
+        ctx.stroke();
       }
-      ctx.closePath();
-      
-      if (isSelected) {
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.3)';
-        ctx.strokeStyle = '#3b82f6';
-        ctx.lineWidth = 3 / transform.scale;
-      } else if (isHovered) {
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.2)';
-        ctx.strokeStyle = '#3b82f6';
-        ctx.lineWidth = 2 / transform.scale;
-      } else {
-        ctx.fillStyle = STATUS_FILL_COLORS[status] || 'rgba(0,0,0,0.05)';
-        ctx.strokeStyle = STATUS_STROKE_COLORS[status] || 'rgba(0,0,0,0.3)';
-        ctx.lineWidth = 1 / transform.scale;
-      }
-      
-      ctx.fill();
-      ctx.stroke();
     });
     
-    plots.forEach((plot) => {
-      const [cx, cy] = plot.properties.centroid;
-      const status = plot.properties.status;
-      const pinColor = STATUS_COLORS[status] || '#6b7280';
-      const radius = 6 / transform.scale;
+    const showPins = transform.scale >= MIN_ZOOM_FOR_PINS;
+    
+    if (showPins) {
+      const pinSize = Math.max(2, Math.min(6, PIN_BASE_SIZE / Math.sqrt(transform.scale)));
       
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius + 2 / transform.scale, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = pinColor;
-      ctx.fill();
-    });
+      plots.forEach((plot) => {
+        const [cx, cy] = plot.properties.centroid;
+        const status = plot.properties.status;
+        const pinColor = STATUS_COLORS[status] || '#6b7280';
+        const isSelected = selectedPlot?.properties.id === plot.properties.id;
+        
+        const radius = isSelected ? (pinSize + 1) / transform.scale : pinSize / transform.scale;
+        
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 1 / transform.scale, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = pinColor;
+        ctx.fill();
+      });
+    }
     
     ctx.restore();
   }, [transform, plots, selectedPlot, hoveredPlot, imageLoaded, imgWidth, imgHeight]);
@@ -250,15 +241,13 @@ export function MasterplanView() {
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
       containerRef.current?.requestFullscreen();
-      setIsFullscreen(true);
     } else {
       document.exitFullscreen();
-      setIsFullscreen(false);
     }
   };
 
   return (
-    <div ref={containerRef} className="h-full w-full relative">
+    <div ref={containerRef} className="h-full w-full relative bg-slate-50">
       <canvas
         ref={canvasRef}
         className={`w-full h-full ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
@@ -269,35 +258,35 @@ export function MasterplanView() {
         onWheel={handleWheel}
       />
       
-      <div className="absolute top-4 right-4 flex flex-col gap-1 bg-white rounded-lg shadow-lg p-1">
+      <div className="absolute top-4 right-4 flex flex-col gap-1 bg-white rounded-xl shadow-lg p-1.5">
         <button
           onClick={() => handleZoom(1.5)}
-          className="p-2 hover:bg-gray-100 rounded transition-colors"
+          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
           title="Zoom in"
         >
-          <ZoomIn className="w-5 h-5 text-gray-700" />
+          <ZoomIn className="w-5 h-5 text-gray-600" />
         </button>
         <button
           onClick={() => handleZoom(0.67)}
-          className="p-2 hover:bg-gray-100 rounded transition-colors"
+          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
           title="Zoom out"
         >
-          <ZoomOut className="w-5 h-5 text-gray-700" />
+          <ZoomOut className="w-5 h-5 text-gray-600" />
         </button>
-        <div className="w-full h-px bg-gray-200" />
+        <div className="w-full h-px bg-gray-100" />
         <button
           onClick={handleReset}
-          className="p-2 hover:bg-gray-100 rounded transition-colors"
+          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
           title="Reset view"
         >
-          <RotateCcw className="w-5 h-5 text-gray-700" />
+          <RotateCcw className="w-5 h-5 text-gray-600" />
         </button>
         <button
           onClick={toggleFullscreen}
-          className="p-2 hover:bg-gray-100 rounded transition-colors"
+          className="p-2 hover:bg-gray-50 rounded-lg transition-colors"
           title="Fullscreen"
         >
-          <Maximize className="w-5 h-5 text-gray-700" />
+          <Maximize className="w-5 h-5 text-gray-600" />
         </button>
       </div>
     </div>
