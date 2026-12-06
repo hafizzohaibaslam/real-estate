@@ -1,8 +1,20 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Map, NavigationControl, ScaleControl, Popup } from 'maplibre-gl';
-import type { GeoJSON, Feature, Polygon } from 'geojson';
+import maplibregl, { 
+  Map as MapLibreMap, 
+  NavigationControl, 
+  ScaleControl, 
+  Popup, 
+  LngLatBounds 
+} from 'maplibre-gl';
+import type { Feature, Polygon } from 'geojson';
+
+// Configure MapLibre worker URL for Next.js compatibility
+if (typeof window !== 'undefined') {
+  (maplibregl as unknown as { workerUrl: string }).workerUrl = 
+    'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl-csp-worker.js';
+}
 
 interface PlotProperties {
   id: string | number;
@@ -41,16 +53,13 @@ interface Map3DProps {
   onFlyComplete: () => void;
 }
 
-const PLOT_COLORS = {
+const PLOT_COLORS: Record<string, string> = {
   residential: '#f59e0b',
   commercial: '#ef4444',
   park: '#22c55e',
-  unknown: '#6b7280',
+  unknown: '#94a3b8',
 };
 
-const CENTER: [number, number] = [74.249798, 31.419507];
-const INITIAL_ZOOM = 17.5;
-const INITIAL_PITCH = 0;
 const PITCH_3D = 60;
 const BEARING_3D = -30;
 
@@ -62,99 +71,158 @@ export default function Map3D({
   onFlyComplete 
 }: Map3DProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
-  const map = useRef<Map | null>(null);
-  const popup = useRef<Popup | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const popupRef = useRef<Popup | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [mapData, setMapData] = useState<MapData | null>(null);
+  const [dataCenter, setDataCenter] = useState<[number, number] | null>(null);
   const flyAnimationRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!mapContainer.current || map.current) return;
+    if (!mapContainer.current || mapRef.current) return;
 
-    map.current = new Map({
+    // Start with a default center, will be updated when data loads
+    const mapInstance = new MapLibreMap({
       container: mapContainer.current,
       style: {
         version: 8,
-        sources: {
-          'osm-tiles': {
-            type: 'raster',
-            tiles: [
-              'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
-              'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png',
-              'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png',
-            ],
-            tileSize: 256,
-            attribution: '© OpenStreetMap contributors',
-          },
-          'satellite': {
-            type: 'raster',
-            tiles: [
-              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-            ],
-            tileSize: 256,
-            attribution: '© Esri',
-          },
-        },
+        glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
+        sources: {},
         layers: [
           {
-            id: 'satellite-layer',
-            type: 'raster',
-            source: 'satellite',
-            minzoom: 0,
-            maxzoom: 22,
+            id: 'background',
+            type: 'background',
+            paint: {
+              'background-color': '#1a1a2e',
+            },
           },
         ],
       },
-      center: CENTER,
-      zoom: INITIAL_ZOOM,
-      pitch: INITIAL_PITCH,
-      bearing: 0,
+      center: [74.249798, 31.419507],
+      zoom: 19, // Start zoomed in
+      pitch: is3D ? PITCH_3D : 0,
+      bearing: is3D ? BEARING_3D : 0,
       maxZoom: 22,
       minZoom: 14,
     });
 
-    map.current.addControl(new NavigationControl(), 'top-right');
-    map.current.addControl(new ScaleControl(), 'bottom-right');
+    mapRef.current = mapInstance;
 
-    popup.current = new Popup({
+    mapInstance.addControl(new NavigationControl(), 'top-right');
+    mapInstance.addControl(new ScaleControl(), 'bottom-right');
+
+    popupRef.current = new Popup({
       closeButton: false,
       closeOnClick: false,
     });
 
-    map.current.on('load', async () => {
+    mapInstance.on('load', async () => {
+      console.log('[Map] Map loaded, fetching GeoJSON...');
+      
       try {
         const response = await fetch('/data/plots_geo.geojson');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
         const data: MapData = await response.json();
+        console.log('[Map] GeoJSON loaded:', data.features.length, 'features');
+        
         setMapData(data);
         onStatsUpdate(data.metadata.stats);
 
-        const plots = data.features.filter(f => f.properties.type !== 'park');
-        const parks = data.features.filter(f => f.properties.type === 'park');
+        // Calculate bounds from features
+        const bounds = new LngLatBounds();
+        let validCoords = 0;
+        data.features.forEach(f => {
+          if (f.geometry && f.geometry.type === 'Polygon' && f.geometry.coordinates[0]) {
+            f.geometry.coordinates[0].forEach(coord => {
+              if (Array.isArray(coord) && coord.length >= 2) {
+                bounds.extend([coord[0], coord[1]]);
+                validCoords++;
+              }
+            });
+          }
+        });
+        
+        console.log('[Map] Valid coords:', validCoords);
+        console.log('[Map] Bounds:', bounds.toArray());
+        
+        const center = bounds.getCenter();
+        setDataCenter([center.lng, center.lat]);
+        console.log('[Map] Center:', center.lng, center.lat);
 
-        map.current!.addSource('plots', {
+        // Separate plots and parks
+        const plots = data.features.filter(f => f.properties && f.properties.type !== 'park');
+        const parks = data.features.filter(f => f.properties && f.properties.type === 'park');
+        console.log('[Map] Plots:', plots.length, 'Parks:', parks.length);
+
+        // Add sources
+        mapInstance.addSource('plots', {
           type: 'geojson',
           data: { type: 'FeatureCollection', features: plots },
         });
 
-        map.current!.addSource('parks', {
+        mapInstance.addSource('parks', {
           type: 'geojson',
           data: { type: 'FeatureCollection', features: parks },
         });
 
-        map.current!.addLayer({
-          id: 'parks-fill',
-          type: 'fill-extrusion',
+        // Add simple 2D fill layers first (these should always be visible)
+        mapInstance.addLayer({
+          id: 'parks-fill-2d',
+          type: 'fill',
           source: 'parks',
           paint: {
-            'fill-extrusion-color': PLOT_COLORS.park,
-            'fill-extrusion-height': 2,
-            'fill-extrusion-base': 0,
-            'fill-extrusion-opacity': 0.7,
+            'fill-color': PLOT_COLORS.park,
+            'fill-opacity': 0.7,
           },
         });
 
-        map.current!.addLayer({
-          id: 'plots-fill',
+        mapInstance.addLayer({
+          id: 'plots-fill-2d',
+          type: 'fill',
+          source: 'plots',
+          paint: {
+            'fill-color': [
+              'match',
+              ['get', 'type'],
+              'residential', PLOT_COLORS.residential,
+              'commercial', PLOT_COLORS.commercial,
+              PLOT_COLORS.unknown,
+            ],
+            'fill-opacity': 0.7,
+          },
+        });
+
+        // Add outlines
+        mapInstance.addLayer({
+          id: 'parks-outline',
+          type: 'line',
+          source: 'parks',
+          paint: {
+            'line-color': '#15803d',
+            'line-width': 2,
+          },
+        });
+
+        mapInstance.addLayer({
+          id: 'plots-outline',
+          type: 'line',
+          source: 'plots',
+          paint: {
+            'line-color': [
+              'case',
+              ['==', ['get', 'needs_review'], true],
+              '#dc2626',
+              '#ffffff',
+            ],
+            'line-width': 1.5,
+          },
+        });
+
+        // Add 3D extrusion layers (on top)
+        mapInstance.addLayer({
+          id: 'plots-fill-3d',
           type: 'fill-extrusion',
           source: 'plots',
           paint: {
@@ -167,74 +235,85 @@ export default function Map3D({
             ],
             'fill-extrusion-height': [
               'case',
-              ['==', ['get', 'type'], 'commercial'], 15,
-              8,
+              ['==', ['get', 'type'], 'commercial'], 20,
+              10,
             ],
             'fill-extrusion-base': 0,
-            'fill-extrusion-opacity': 0.85,
+            'fill-extrusion-opacity': 0.9,
           },
         });
 
-        map.current!.addLayer({
-          id: 'plots-outline',
-          type: 'line',
-          source: 'plots',
-          paint: {
-            'line-color': [
-              'case',
-              ['get', 'needs_review'],
-              '#ef4444',
-              '#ffffff',
-            ],
-            'line-width': 1.5,
-            'line-opacity': 0.8,
-          },
+        // Jump to the data bounds immediately
+        console.log('[Map] Flying to bounds...');
+        mapInstance.jumpTo({
+          center: [center.lng, center.lat],
+          zoom: 19,
+          pitch: is3D ? PITCH_3D : 0,
+          bearing: is3D ? BEARING_3D : 0,
         });
 
-        map.current!.on('mousemove', 'plots-fill', (e) => {
+        // Hover interactions on 2D layer (more reliable)
+        mapInstance.on('mousemove', 'plots-fill-2d', (e) => {
           if (e.features && e.features.length > 0) {
-            map.current!.getCanvas().style.cursor = 'pointer';
+            mapInstance.getCanvas().style.cursor = 'pointer';
             const feature = e.features[0];
-            const props = feature.properties as unknown as PlotProperties;
+            const props = feature.properties;
             
-            const plotNo = props.plot_no || 'Unknown';
-            const type = props.type.charAt(0).toUpperCase() + props.type.slice(1);
-            const area = props.area_sqft_approx?.toLocaleString() || 'N/A';
-            const status = props.status || 'Available';
-            const confidence = props.confidence || 0;
+            const plotNo = props?.plot_no || 'Unknown';
+            const type = (props?.type || 'unknown').charAt(0).toUpperCase() + (props?.type || 'unknown').slice(1);
+            const area = props?.area_sqft_approx?.toLocaleString() || 'N/A';
+            const status = props?.status || 'Available';
+            const confidence = props?.confidence || 0;
+            const inferred = props?.inferred;
             
-            popup.current!
+            popupRef.current!
               .setLngLat(e.lngLat)
               .setHTML(`
                 <div style="font-family: 'Inter', system-ui;">
                   <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">
-                    Plot ${plotNo}
+                    Plot ${plotNo}${inferred ? ' (inferred)' : ''}
                   </div>
                   <div style="display: grid; gap: 4px; font-size: 13px; opacity: 0.8;">
                     <div><span style="opacity: 0.6;">Type:</span> ${type}</div>
                     <div><span style="opacity: 0.6;">Area:</span> ~${area} sq ft</div>
                     <div><span style="opacity: 0.6;">Status:</span> ${status}</div>
-                    ${confidence > 0 ? `<div><span style="opacity: 0.6;">OCR Conf:</span> ${confidence.toFixed(0)}%</div>` : ''}
+                    ${confidence > 0 ? `<div><span style="opacity: 0.6;">Confidence:</span> ${confidence.toFixed(0)}%</div>` : ''}
                   </div>
                 </div>
               `)
-              .addTo(map.current!);
+              .addTo(mapInstance);
           }
         });
 
-        map.current!.on('mouseleave', 'plots-fill', () => {
-          map.current!.getCanvas().style.cursor = '';
-          popup.current!.remove();
+        mapInstance.on('mouseleave', 'plots-fill-2d', () => {
+          mapInstance.getCanvas().style.cursor = '';
+          popupRef.current!.remove();
         });
 
-        map.current!.on('click', 'plots-fill', (e) => {
+        mapInstance.on('click', 'plots-fill-2d', (e) => {
           if (e.features && e.features.length > 0) {
             const feature = e.features[0];
-            const centroid = JSON.parse(feature.properties?.centroid || '[]');
-            if (centroid.length === 2) {
-              map.current!.flyTo({
+            let centroid: [number, number] | null = null;
+            
+            try {
+              const centroidStr = feature.properties?.centroid;
+              if (centroidStr) {
+                centroid = JSON.parse(centroidStr);
+              }
+            } catch {
+              // Calculate from geometry
+              if (feature.geometry.type === 'Polygon') {
+                const coords = (feature.geometry as Polygon).coordinates[0];
+                const lng = coords.reduce((sum: number, c: number[]) => sum + c[0], 0) / coords.length;
+                const lat = coords.reduce((sum: number, c: number[]) => sum + c[1], 0) / coords.length;
+                centroid = [lng, lat];
+              }
+            }
+            
+            if (centroid) {
+              mapInstance.flyTo({
                 center: centroid,
-                zoom: 19,
+                zoom: 20,
                 pitch: 60,
                 duration: 1000,
               });
@@ -243,83 +322,103 @@ export default function Map3D({
         });
 
         setLoaded(true);
+        console.log('[Map] Setup complete');
+        
       } catch (error) {
-        console.error('Error loading map data:', error);
+        console.error('[Map] Error loading map data:', error);
       }
+    });
+
+    mapInstance.on('error', (e) => {
+      console.error('[Map] MapLibre error:', e.error?.message || e);
     });
 
     return () => {
       if (flyAnimationRef.current) {
         cancelAnimationFrame(flyAnimationRef.current);
       }
-      map.current?.remove();
-      map.current = null;
+      mapRef.current?.remove();
+      mapRef.current = null;
     };
-  }, [onStatsUpdate]);
+  }, [onStatsUpdate, is3D]);
 
   useEffect(() => {
-    if (!map.current || !loaded) return;
+    if (!mapRef.current || !loaded) return;
 
-    map.current.easeTo({
-      pitch: is3D ? PITCH_3D : INITIAL_PITCH,
+    mapRef.current.easeTo({
+      pitch: is3D ? PITCH_3D : 0,
       bearing: is3D ? BEARING_3D : 0,
       duration: 1000,
     });
   }, [is3D, loaded]);
 
   useEffect(() => {
-    if (!map.current || !loaded || !searchPlot || !mapData) return;
+    if (!mapRef.current || !loaded || !searchPlot || !mapData) return;
 
     const searchLower = searchPlot.toLowerCase().trim();
     const matchingFeature = mapData.features.find(f => {
-      const plotNo = f.properties.plot_no?.toLowerCase();
+      const plotNo = f.properties.plot_no?.toString().toLowerCase();
       return plotNo === searchLower;
     });
 
-    if (matchingFeature && matchingFeature.properties.centroid) {
-      const centroid = matchingFeature.properties.centroid;
-      map.current.flyTo({
-        center: centroid,
-        zoom: 19,
-        pitch: 60,
-        bearing: 0,
-        duration: 2000,
-      });
+    if (matchingFeature) {
+      let centroid: [number, number] | null = null;
+      
+      try {
+        centroid = matchingFeature.properties.centroid;
+      } catch {
+        if (matchingFeature.geometry.type === 'Polygon') {
+          const coords = matchingFeature.geometry.coordinates[0];
+          const lng = coords.reduce((sum, c) => sum + c[0], 0) / coords.length;
+          const lat = coords.reduce((sum, c) => sum + c[1], 0) / coords.length;
+          centroid = [lng, lat];
+        }
+      }
+      
+      if (centroid) {
+        mapRef.current.flyTo({
+          center: centroid,
+          zoom: 20,
+          pitch: 60,
+          bearing: 0,
+          duration: 2000,
+        });
+      }
     }
   }, [searchPlot, loaded, mapData]);
 
   const startFlyThrough = useCallback(() => {
-    if (!map.current || !loaded) return;
+    if (!mapRef.current || !loaded || !dataCenter) return;
 
     const duration = 20000;
     const startTime = performance.now();
-    const startBearing = map.current.getBearing();
+    const startBearing = mapRef.current.getBearing();
 
-    map.current.easeTo({
+    mapRef.current.easeTo({
       pitch: 70,
-      zoom: 18,
-      center: CENTER,
+      zoom: 19,
+      center: dataCenter,
       duration: 2000,
     });
 
     setTimeout(() => {
       const animate = (time: number) => {
-        if (!map.current) return;
+        if (!mapRef.current) return;
 
         const elapsed = time - startTime - 2000;
         const progress = Math.min(elapsed / duration, 1);
 
         const bearing = startBearing + progress * 360;
-        map.current.setBearing(bearing);
+        mapRef.current.setBearing(bearing);
 
         if (progress < 1) {
           flyAnimationRef.current = requestAnimationFrame(animate);
         } else {
-          map.current.easeTo({
+          mapRef.current.easeTo({
             pitch: is3D ? PITCH_3D : 0,
             bearing: is3D ? BEARING_3D : 0,
-            zoom: INITIAL_ZOOM,
-            center: CENTER,
+            zoom: 19,
+            center: dataCenter,
             duration: 2000,
           });
           onFlyComplete();
@@ -328,7 +427,7 @@ export default function Map3D({
 
       flyAnimationRef.current = requestAnimationFrame(animate);
     }, 2000);
-  }, [loaded, is3D, onFlyComplete]);
+  }, [loaded, is3D, onFlyComplete, dataCenter]);
 
   useEffect(() => {
     if (isFlying) {
