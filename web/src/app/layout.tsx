@@ -3,13 +3,13 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
-  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Union Town Block C - 3D Map",
-  description: "Private 3D visualization of Union Town housing society",
+  title: "Union Town Interactive Masterplan",
+  description: "Interactive site plan for Union Town housing society - Block C",
   robots: {
     index: false,
     follow: false,
@@ -30,7 +30,7 @@ export default function RootLayout({
       <head>
         <meta name="robots" content="noindex, nofollow" />
       </head>
-      <body className={`${inter.variable} antialiased`}>
+      <body className={`${inter.className} antialiased`}>
         {children}
       </body>
     </html>
